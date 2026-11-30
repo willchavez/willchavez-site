@@ -38,7 +38,7 @@ const labelFor = (label: string) => label.replace(/<[^>]*>/g, "").replace(/[â†’â
       {story.sections.map((section, index) => <section class:list={["project-chapter", index === 0 && story.opening === "paired" && "project-chapter-paired"]}>
         <div class="project-chapter-copy"><h2>{section.title}</h2><p>{section.body}</p></div>
         {section.media?.length && <div class="project-chapter-media" data-arrangement={section.arrangement ?? "sequence"}>
-          {section.media.map(src => <ProjectFigure image={imageFor(src)} caption={story.captions[src]} compact={section.arrangement === "pair" || (index === 0 && story.opening === "paired")} priority={index === 0 && story.opening === "paired"} />)}
+          {section.media.map(src => <ProjectFigure image={imageFor(src)} caption={story.captions[src]} compact={section.arrangement === "pair" || (index === 0 && story.opening === "paired")} priority={index === 0} />)}
         </div>}
         {section.embed && <div class="project-chapter-media"><ProjectEmbed embed={section.embed} /></div>}
       </section>)}
