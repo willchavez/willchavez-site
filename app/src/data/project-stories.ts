@@ -98,36 +98,47 @@ export const projectStories: Record<string, ProjectStory> = {
     "captions": {}
   },
   "genui-bebop": {
-    "role": "Interaction design & prototyping",
-    "status": "Exploratory prototypes",
+    "role": "Prototype builder & design–engineering bridge",
+    "status": "2025–2026 · Exploration",
     "sections": [
       {
-        "title": "A response needs somewhere to go",
-        "body": "A chat response can hold a lot of information. Reading through all of it is another story. I explored what happens when the response has a layout: a clear hierarchy, sections you can scan, and actions beside the information they belong to.",
-        "media": [
-          "img/portfolio/genui/1.png"
-        ]
+        "title": "The problem: every answer looked alike",
+        "body": "Copilot could return useful information, but many answers arrived as similar walls of text. A policy question, a meeting recap, and a daily briefing asked for different ways of reading. We framed the opportunity like an editorial room: decide what belongs in columns, what deserves emphasis, what can be removed, and which actions should sit beside the information they affect.",
+        "media": ["img/portfolio/genui/before-policy-response.png"],
+        "arrangement": "inset"
       },
       {
-        "title": "Making the layout part of the conversation",
-        "body": "I built prototypes to try different ways of composing that output. The daily summary brings tasks and an audio briefing together; another exploration uses a chart and supporting text to explain a comparison. The question was how the interface could help someone make sense of the answer.",
-        "media": [
-          "img/portfolio/genui/2.png",
-          "img/portfolio/genui/3.png"
-        ],
+        "title": "Start with the questions people actually ask",
+        "body": "Our hypothesis was that a response should adapt to the task rather than use one template. We prototyped representative Copilot queries: What meetings are next? How should I prepare? What do I need to catch up on? Working with product and visual designers, I explored hierarchy, spacing, and component behavior while checking whether each pattern could scale to shorter and longer answers.",
+        "media": ["img/portfolio/genui/upcoming-meetings.png"]
+      },
+      {
+        "title": "Give each kind of answer the right component",
+        "body": "For a policy query, folders let someone move between salaried employees, hourly employees, and additional notes without scanning one long response. An audio briefing could have its own player rather than appear as a link buried in prose. These were prototype components, developed to test how a response could be more useful and readable.",
+        "media": ["img/portfolio/genui/policy-folders.gif", "img/portfolio/genui/audio-briefing.gif"],
         "arrangement": "pair"
+      },
+      {
+        "title": "Build the logic behind the layout",
+        "body": "I built a working prototype in which a query activated relevant services, and those services enabled the components available to the response. I reused existing design-system work where it fit and contributed directly in the engineering codebase. That hands-on work helped design and engineering discuss behavior through the same working reference."
       },
       {
         "title": "Something we could react to",
-        "body": "These explorations made layout, hierarchy, and interaction patterns concrete for design and engineering. We presented the work to Jon Friedman, our Chief Design Officer, and worked with Microsoft AI (MAI) to help build a card framework for generative UI/UX. The screens here show the prototypes behind that work.",
-        "media": [
-          "img/portfolio/genui/4.png",
-          "img/portfolio/genui/5.png"
-        ],
+        "body": "These explorations made layout, hierarchy, and interaction patterns concrete for design and engineering. We presented the work to Jon Friedman, our Chief Design Officer, and worked with Microsoft AI (MAI) to help build a card framework for generative UI/UX. These screens show the prototypes behind those conversations.",
+        "media": ["img/portfolio/genui/4.png", "img/portfolio/genui/5.png"],
         "arrangement": "pair"
+      },
+      {
+        "title": "Where the exploration landed",
+        "body": "We saw similar output patterns appear across other Microsoft teams, though I cannot assign a measured product outcome to this prototype. MAI had the backing to carry related implementation forward; we worked with them on a card framework and shared what we learned. This exploration did not ship as its own product. If I revisited it, I would transfer the work sooner once the funding path became clear.",
+        "media": ["img/portfolio/genui/1.png"]
       }
     ],
     "captions": {
+      "img/portfolio/genui/before-policy-response.png": "Before: a policy answer required the reader to scan several dense sections.",
+      "img/portfolio/genui/upcoming-meetings.png": "Prototype: meeting details, preparation context, and actions receive their own visual hierarchy.",
+      "img/portfolio/genui/policy-folders.gif": "Prototype: folders organize policy details by audience and keep the answer compact.",
+      "img/portfolio/genui/audio-briefing.gif": "Prototype: an audio briefing becomes a distinct response component.",
       "img/portfolio/genui/1.png": "A daily summary groups a briefing, tasks, and actions into a page someone can scan.",
       "img/portfolio/genui/2.png": "A visual comparison gives the numbers a hierarchy, with supporting context directly below.",
       "img/portfolio/genui/3.png": "A timeline and supporting tables organize a response over time.",
@@ -209,39 +220,51 @@ export const projectStories: Record<string, ProjectStory> = {
     "opening": "essay"
   },
   "bebop": {
-    "role": "Interaction design & technical prototyping",
-    "status": "Microsoft 365 Copilot redesign",
+    "role": "Initial design team & prototype builder",
+    "status": "2025–2026 · Shipped redesign",
     "opening": "essay",
     "sections": [
       {
-        "title": "Working through the small interactions",
-        "body": "The project came to our team from Ryan Roslansky, then CEO of LinkedIn. My work on the Microsoft 365 Copilot redesign focused on how the interface responds as someone uses it. I built high-fidelity prototypes to work through response composition, interaction patterns, and the details that are difficult to judge in a static screen. The refiner below is one example of those controls taking shape.",
-        "media": [
-          "img/portfolio/bebop/refiner.png"
-        ]
+        "title": "The problem: too much, too soon",
+        "body": "The project came to our team from Ryan Roslansky, then CEO of LinkedIn. The earlier Copilot interface made many capabilities explicit at once. That breadth was useful, but it could overwhelm someone still learning what an AI product could do. We asked how Copilot might reveal the right capability at the right moment while keeping the rest discoverable.",
+        "media": ["img/portfolio/bebop/before-interface.png", "img/portfolio/bebop/before-response-menu.png"],
+        "arrangement": "pair"
       },
       {
-        "title": "Putting the conversation in motion",
-        "body": "A working prototype let design and engineering try the flow together: enter a prompt, send it, and see how the response behaves. I used these prototypes to refine the interface details and validate directions through something people could actually use.",
-        "media": [
-          "img/portfolio/bebop/send.gif"
-        ]
+        "title": "From mental models to a working prototype",
+        "body": "I was part of the initial design team that explored mental models, wireframes, and interaction alternatives before we committed to a direction. I then built the first working prototype with another design engineer. As the prototype grew, more contributors joined, and I coordinated the work while bringing options and tradeoffs to leadership.",
+        "media": ["img/portfolio/bebop/query-and-agent-refiners.gif"]
       },
       {
         "title": "Every control has to earn its place",
-        "body": "We used progressive disclosure to help people learn as they went: start with a focused interface, then reveal more options when they become useful. Simplicity meant keeping the main task clear. Each item had to earn its place by helping someone understand, decide, or act."
+        "body": "We used progressive disclosure to help people learn as they went: start with a focused interface, then reveal more options when they become useful. Simplicity kept the main task clear. Each item had to earn its place by helping someone understand, decide, or act."
       },
       {
-        "title": "Looking at the whole workspace",
-        "body": "The explorations also considered how information is organized beyond a single response. These views show the broader workspace and refinement controls alongside the interaction work. The redesign shipped in Microsoft 365 Copilot. My interaction design and prototyping work helped shape that experience. Jon Friedman’s launch article below shows the redesign in the product.",
-        "media": [
-          "img/portfolio/bebop/zoomedout.gif",
-          "img/portfolio/bebop/refiners1.gif"
-        ],
-        "arrangement": "pair"
+        "title": "Putting the conversation in motion",
+        "body": "A working prototype let design and engineering try the flow together: enter a prompt, send it, and see how the response behaves. I used high-fidelity prototypes to work through response composition and interaction details that are difficult to judge in a static screen.",
+        "media": ["img/portfolio/bebop/send.gif"]
+      },
+      {
+        "title": "Reveal capability in context",
+        "body": "The core hypothesis was that progressive disclosure could help people learn Copilot through use. The working prototype let us judge motion, perceived response timing, and the discoverability of controls in context. Query and agent refiners appeared as the task became clearer, rather than asking someone to understand every option up front.",
+        "media": ["img/portfolio/bebop/proactive-assistance.gif"]
+      },
+      {
+        "title": "Think beyond a single conversation",
+        "body": "We also prototyped a project workspace that grouped updates, recent chats, and artifacts. It helped us test how Copilot might support ongoing work, while keeping that concept distinct from claims about what ultimately shipped.",
+        "media": ["img/portfolio/bebop/workspace-projects.gif"]
+      },
+      {
+        "title": "What shipped, and what I learned",
+        "body": "The updated Microsoft 365 Copilot experience shipped. My contribution was the early framing and working prototype that helped the team make design decisions; broader rollout results belong to the full product team. The process taught me that leadership decisions improve when teams bring concrete options and clear tradeoffs. If I revisited it, I would investigate earlier how AI could help bridge our existing design system and the bespoke components the redesign later inspired."
       }
     ],
     "captions": {
+      "img/portfolio/bebop/before-interface.png": "Before: many destinations and capabilities competed for attention in the earlier interface.",
+      "img/portfolio/bebop/before-response-menu.png": "Before: response modes and agent choices were exposed together in one menu.",
+      "img/portfolio/bebop/query-and-agent-refiners.gif": "Working prototype: query and agent refiners appear as someone narrows the task.",
+      "img/portfolio/bebop/proactive-assistance.gif": "Working prototype: contextual assistance is available near the conversation.",
+      "img/portfolio/bebop/workspace-projects.gif": "Prototype concept: a project workspace brings updates, chats, and artifacts together.",
       "img/portfolio/bebop/refiner.png": "A closer look at the prompt and image-refinement controls.",
       "img/portfolio/bebop/send.gif": "The working send interaction connects input, response, and conversation state.",
       "img/portfolio/bebop/zoomedout.gif": "A wider view of the workspace exploration.",

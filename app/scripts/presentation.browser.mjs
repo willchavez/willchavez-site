@@ -95,17 +95,18 @@ try {
   await page.goto(`${base}/portfolio/nav2/present#slide-6`);
   assert.match(await page.locator('[data-slide]:visible').innerText(), /Defer drag-and-drop/);
   await page.goto(`${base}/portfolio/genui-bebop/present#slide-999`);
-  assert.equal(await page.locator('[data-current]').innerText(), '7');
+  const genuiSlideCount = projectPresentations['genui-bebop'].slides.length + 1;
+  assert.equal(await page.locator('[data-current]').innerText(), String(genuiSlideCount));
   await page.goto(`${base}/portfolio/genui-bebop/present?article=https%3A%2F%2Fevil.example`);
   assert.equal(new URL(await page.locator('.deck-exit').getAttribute('href'), base).origin, new URL(base).origin);
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.keyboard.press('ArrowRight');
   assert.equal(await page.locator('[data-slide]:visible').evaluate(e => getComputedStyle(e).animationName), 'none');
   await page.emulateMedia({ media: 'print' });
-  assert.equal(await page.locator('[data-slide]:visible').count(), 7, 'printing includes hidden slides');
+  assert.equal(await page.locator('[data-slide]:visible').count(), genuiSlideCount, 'printing includes hidden slides');
   assert.deepEqual(errors, []);
   const fallback = await browser.newPage({ javaScriptEnabled: false });
   await fallback.goto(`${base}/portfolio/genui-bebop/present`);
-  assert.equal(await fallback.locator('[data-slide]:visible').count(), 7);
+  assert.equal(await fallback.locator('[data-slide]:visible').count(), genuiSlideCount);
   console.log('All project presentations: every slide/image, desktop/portrait layouts, article round trips, keyboard, outline, deep links, historical credits, print, reduced motion, dark mode, and no-JS fallback passed.');
 } finally { await browser.close(); }
