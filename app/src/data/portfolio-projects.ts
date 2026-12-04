@@ -85,16 +85,20 @@ export const portfolioProjects = [
     "title": "Generative interfaces",
     "category": "AI experiences",
     "org": "Microsoft · Fluent Design Studio",
-    "summary": "AI has a lot to say. I explored ways to give those responses some shape.",
+    "summary": "I explored how Copilot could turn long, uniform answers into structured, task-specific interfaces.",
     "cover": "img/portfolio/genui/1.png",
-    "skills": "Composition · Interaction · Prototyping",
-    "about": "Exploratory deep work focused on shaping next-generation Copilot output. This work pushed beyond static responses into composable, structured UI — blending conversational AI with editorial layout systems to make AI output feel less like a wall of text and more like something you'd actually want to read.",
+    "skills": "Editorial systems · Interaction design · Technical prototyping",
+    "about": "An exploration of task-shaped Copilot responses. I built a working prototype that selected response components based on the services a query activated, and worked with designers and engineers on an editorial visual language. We shared the work with Jon Friedman and helped Microsoft AI (MAI) build a related card framework. This exploration did not ship as a standalone product.",
     "contributions": [
-      "prototyped rich output patterns that move beyond simple chat responses toward structured, scannable layouts",
-      "explored layout, hierarchy, and composition systems for AI-generated UI",
-      "bridged design and engineering through production-minded prototypes built to validate ideas quickly with stakeholders"
+      "built a working prototype that composed response components as a query activated relevant services",
+      "worked with product and visual designers on hierarchy, layouts, and component behavior across different answer types",
+      "contributed in the engineering codebase and helped transfer the design language to the team carrying related work forward"
     ],
     "images": [
+      { "src": "img/portfolio/genui/before-policy-response.png", "alt": "Earlier Copilot policy answer presented as a long, dense text response" },
+      { "src": "img/portfolio/genui/upcoming-meetings.png", "alt": "Editorial meeting response with schedule, preparation details, and contextual actions" },
+      { "src": "img/portfolio/genui/policy-folders.gif", "alt": "Animated folder component that organizes a policy answer by employee group and notes" },
+      { "src": "img/portfolio/genui/audio-briefing.gif", "alt": "Animated audio briefing component with a waveform and playback control" },
       {
         "src": "img/portfolio/genui/1.png",
         "alt": "GenUI screenshot 1"
@@ -157,19 +161,24 @@ export const portfolioProjects = [
   {
     "slug": "bebop",
     "tags": ["Interaction design"],
-    "title": "Microsoft 365 Copilot",
+    "title": "Microsoft 365 Copilot redesign",
     "category": "AI experiences",
     "org": "Microsoft",
-    "summary": "A lot of building, clicking, and tweaking until the little interactions felt right.",
-    "cover": "img/portfolio/bebop/refiner.png",
-    "skills": "Interaction patterns · High-fidelity prototypes",
-    "about": "Product design and prototyping work that shaped the new Microsoft 365 Copilot experience. This work was part of the redesign featured in Microsoft’s “Introducing a new design for Microsoft 365 Copilot” article, and focused on making Copilot interactions more usable and expressive through tighter UI patterns, richer response behaviors, and clearer interaction affordances.",
+    "summary": "I helped make a complex AI interface easier to learn through progressive disclosure and working prototypes.",
+    "cover": "img/portfolio/bebop/workspace-projects.gif",
+    "skills": "Interaction design · Design systems · Technical prototyping",
+    "about": "I joined the initial team framing the Microsoft 365 Copilot redesign through mental models and wireframes, then built its first working prototype with another design engineer. We explored how capabilities could appear when they became relevant, instead of exposing every control at once. The updated Copilot experience shipped.",
     "contributions": [
-      "prototyped and refined core interaction patterns used in the updated M365 Copilot experience",
-      "explored response composition and interface details to improve clarity, speed, and confidence during everyday tasks",
-      "partnered across design and engineering to validate concepts quickly through high-fidelity, production-minded prototypes"
+      "helped frame the redesign through mental models, wireframes, and early interaction alternatives",
+      "built the initial working prototype with another design engineer, then coordinated additional contributors as its scope grew",
+      "used working options and tradeoffs to align design, engineering, and leadership on the direction"
     ],
     "images": [
+      { "src": "img/portfolio/bebop/before-interface.png", "alt": "Earlier Copilot interface showing tabs, suggestions, and controls together" },
+      { "src": "img/portfolio/bebop/before-response-menu.png", "alt": "Earlier Copilot response mode menu with multiple choices shown up front" },
+      { "src": "img/portfolio/bebop/query-and-agent-refiners.gif", "alt": "Prototype revealing query and agent refiners as the task becomes clearer" },
+      { "src": "img/portfolio/bebop/workspace-projects.gif", "alt": "Prototype project workspace grouping updates, chats, and artifacts" },
+      { "src": "img/portfolio/bebop/proactive-assistance.gif", "alt": "Prototype contextual assistance appearing alongside the conversation" },
       {
         "src": "img/portfolio/bebop/send.gif",
         "alt": "Bebop send interaction"
