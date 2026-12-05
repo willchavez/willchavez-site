@@ -20,13 +20,13 @@ try {
   await page.locator('[data-palette-mode="dark"]').click();
   assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 24, 32)');
 
-  await page.locator('.desktop-nav a[href="/portfolio"]').click();
+  await page.locator('.desktop-nav a[href$="/portfolio"]').click();
   await page.waitForURL(/\/portfolio(?:\?|$)/);
   assert.equal(await page.locator('html').getAttribute('data-palette'), 'cobalt');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await page.locator('.palette-preview summary').click();
   await page.locator('[data-palette-choice][value="violet"]').check();
-  await page.locator('.project-title-link[href="/portfolio/genui-bebop"]').click();
+  await page.locator('.project-title-link[href$="/portfolio/genui-bebop"]').click();
   await page.waitForURL(/\/portfolio\/genui-bebop(?:\?|$)/);
   await page.locator('[data-project-present]').click();
   await page.waitForURL(/\/portfolio\/genui-bebop\/present(?:\?|$)/);
