@@ -35,7 +35,6 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
 .skill-tag { display: inline-flex; align-items: center; min-height: 23px; padding: .1rem .55rem; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--rust) 10%, var(--paper)); color: color-mix(in srgb, var(--rust) 58%, var(--muted)); font-size: .7rem; line-height: 1.2; }
 .portfolio-closing { display: flex; justify-content: space-between; gap: 1.25rem; margin-top: 4.4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--hairline); color: var(--muted); font-size: .9rem; }
 .portfolio-closing p { margin: 0; }
-.portfolio-project-category { color: var(--rust); font: 600 .72rem/1.6 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .portfolio-project-summary { max-width: 44rem; margin-top: .2rem; color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
 .portfolio-project-copy { max-width: 48rem; margin-top: 2.2rem; }
 .portfolio-project-copy p { margin-bottom: 1.2rem; }
@@ -138,10 +137,10 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
 .project-heading { max-width: var(--project-reading); margin: 0 auto 2.5rem; }
 .project-heading .back { margin-bottom: 1.6rem; }
 .project-heading h1 { margin: .5rem 0 .65rem; font-size: clamp(2rem, 4.1vw, 3.3rem); line-height: 1.13; letter-spacing: -.045em; }
-.project-organization { color: var(--muted); font-size: .9rem; }
 .project-heading .portfolio-project-summary { margin-top: 1.1rem; font-size: 1.15rem; line-height: 1.65; }
 .project-heading .portfolio-context { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; padding-block: 1rem; margin: 1.5rem 0 0; border-block: 1px solid var(--hairline); }
 .project-heading .portfolio-context > div { min-width: 0; }
+.project-context-affiliation { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; }
 .project-chapter { margin: 3rem 0; }
 .project-chapter-copy { max-width: var(--project-reading); margin-inline: auto; }
 .project-chapter h2 { margin: 0 0 .8rem; font-size: 1.4rem; letter-spacing: -.025em; line-height: 1.3; }

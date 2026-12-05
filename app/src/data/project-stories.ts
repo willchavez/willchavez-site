@@ -3,6 +3,7 @@ import { assetLibraryTimeline, type ProjectTimelineItem } from './asset-library-
 export interface ProjectStory {
   role: string;
   status: string;
+  affiliation?: string;
   opening: "essay" | "paired" | "visual";
   leadImage?: string;
   sections: { title: string; body: string; media?: string[]; timeline?: ProjectTimelineItem[]; embed?: { src: string; title: string; caption: string; kind: "coffee" | "gallery" }; arrangement?: "pair" | "inset" }[];
@@ -13,6 +14,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "fluent-asset-library": {
     "role": "Interaction design & implementation",
     "status": "Fluent Flex design site · merged August 2026",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "opening": "essay",
     "sections": [
       {
@@ -78,6 +80,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "fluent-dataviz": {
     "role": "Creator of the flex-dataviz plugin",
     "status": "Fluent Flex design system work",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "opening": "essay",
     "sections": [
       {
@@ -100,6 +103,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "genui-bebop": {
     "role": "Prototype builder & design–engineering bridge",
     "status": "2025–2026 · Exploration",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "sections": [
       {
         "title": "The problem: every answer looked alike",
@@ -150,6 +154,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "icon-scaling-tool": {
     "role": "Figma plugin development & automation",
     "status": "Used in the icon release workflow",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "sections": [
       {
         "title": "The repetitive part adds up",
@@ -222,6 +227,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "bebop": {
     "role": "Initial design team & prototype builder",
     "status": "2025–2026 · Shipped redesign",
+    "affiliation": "Microsoft",
     "opening": "essay",
     "sections": [
       {
@@ -275,6 +281,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "visual-diff": {
     "role": "Image-analysis tooling & CI integration",
     "status": "Fluent icon release workflow",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "opening": "visual",
     "sections": [
       {
@@ -373,6 +380,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "agent-builder": {
     "role": "Creation-flow design & prototyping",
     "status": "Copilot agent-creation exploration",
+    "affiliation": "Microsoft",
     "opening": "paired",
     "sections": [
       {
@@ -401,6 +409,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "flubert": {
     "role": "Semantic retrieval & Figma plugin development",
     "status": "Fluent design-assistant project",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "opening": "paired",
     "sections": [
       {
@@ -429,6 +438,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "nav2": {
     "role": "Technical prototyping & interaction design",
     "status": "Four-day collaborative exploration",
+    "affiliation": "Microsoft",
     "opening": "essay",
     "sections": [
       {
@@ -466,6 +476,7 @@ export const projectStories: Record<string, ProjectStory> = {
   "fluent": {
     "role": "Open-source tooling & asset maintenance",
     "status": "Fluent icons, emoji & animated assets",
+    "affiliation": "Microsoft · Fluent Design Studio",
     "opening": "visual",
     "sections": [
       {
