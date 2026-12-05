@@ -42,10 +42,10 @@ h2 { font-size: clamp(2rem, 3.7vw, 3.7rem); line-height: 1.13; max-width: 22ch; 
 .slide-intro-meta { margin-top: 2.5rem; font-size: .9rem; line-height: 1.5; }
 .slide-intro-meta p { margin: .4rem 0; }
 .slide-intro-meta span, .slide-collaborators { color: var(--muted); }
-.slide-title { background: linear-gradient(120deg, color-mix(in srgb, var(--rust) 6%, var(--paper)), var(--paper) 65%); }
+.slide-title { background: var(--section-surface, linear-gradient(120deg, color-mix(in srgb, var(--rust) 6%, var(--paper)), var(--paper) 65%)); }
 /* The reading/visual canvas stays bounded; the title wash spans the viewport. */
 @media screen {
-  html[data-presentation] .deck:has(.slide-title:not([hidden])) { background: linear-gradient(120deg, color-mix(in srgb, var(--rust) 6%, var(--paper)), var(--paper) 65%); }
+  html[data-presentation] .deck:has(.slide-title:not([hidden])) { background: var(--section-surface, linear-gradient(120deg, color-mix(in srgb, var(--rust) 6%, var(--paper)), var(--paper) 65%)); }
   html[data-presentation] .slide-title { background: none; }
 }
 .slide-with-media { display: grid; grid-template-columns: .9fr 1.25fr; align-items: center; gap: 2.5rem; }

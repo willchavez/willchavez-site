@@ -15,10 +15,16 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '/');
   await page.locator('.palette-preview summary').click();
+  for (const palette of ['original', 'cobalt', 'pine', 'violet']) {
+    await page.locator(`[data-palette-choice][value="${palette}"]`).check();
+    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(233, 233, 233)');
+    await page.locator('[data-palette-mode="dark"]').click();
+    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 25, 26)');
+    await page.locator('[data-palette-mode="light"]').click();
+  }
   await page.locator('[data-palette-choice][value="cobalt"]').check();
-  assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(244, 246, 248)');
   await page.locator('[data-palette-mode="dark"]').click();
-  assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 24, 32)');
+  assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 25, 26)');
 
   await page.locator('.desktop-nav a[href$="/portfolio"]').click();
   await page.waitForURL(/\/portfolio(?:\?|$)/);
@@ -32,7 +38,7 @@ try {
   await page.waitForURL(/\/portfolio\/genui-bebop\/present(?:\?|$)/);
   assert.equal(await page.locator('html').getAttribute('data-palette'), 'violet');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-  assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).getPropertyValue('--paper').trim()), '#1b1722');
+  assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).getPropertyValue('--paper').trim()), '#17191a');
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('data-palette'), 'violet');
   await page.locator('.palette-preview summary').click();
@@ -44,7 +50,7 @@ try {
   await mobilePage.goto(base + '/portfolio');
   await mobilePage.locator('.palette-preview summary').click();
   await mobilePage.locator('[data-palette-choice][value="pine"]').check();
-  assert.equal(await mobilePage.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(244, 247, 242)');
+  assert.equal(await mobilePage.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(233, 233, 233)');
   assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   assert.deepEqual(errors, []);
   await mobile.close();
