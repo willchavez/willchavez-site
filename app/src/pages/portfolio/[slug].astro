@@ -28,11 +28,9 @@ const labelFor = (label: string) => label.replace(/<[^>]*>/g, "").replace(/[→�
   <article class="portfolio-project" data-opening={story.opening}>
     <header class="project-heading">
       <div class="project-actions"><a class="back" data-project-back href="/portfolio"><svg class="icon-arrow-left" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.5 8h-9m0 0 4-4m-4 4 4 4" /></svg>Back to Projects</a><a class="project-present" data-project-present data-astro-reload href={`/portfolio/${project.slug}/present`}>Present project <span aria-hidden="true">↗</span></a></div>
-      <p class="portfolio-project-category">{project.category}</p>
       <h1>{project.title}</h1>
-      <p class="project-organization">{project.org}</p>
       <p class="portfolio-project-summary">{project.summary}</p>
-      <dl class="portfolio-context"><div><dt>My role</dt><dd>{story.role}</dd></div><div><dt>Project context</dt><dd>{story.status}</dd></div></dl>
+      <dl class="portfolio-context"><div><dt>My role</dt><dd>{story.role}</dd></div><div><dt>Project context</dt><dd>{story.status}{story.affiliation && <span class="project-context-affiliation">{story.affiliation}</span>}</dd></div></dl>
     </header>
     {story.leadImage && <div class="project-opening-visual"><ProjectFigure image={imageFor(story.leadImage)} caption={story.captions[story.leadImage]} priority /></div>}
     <div class="project-chapters">
