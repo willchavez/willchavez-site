@@ -58,7 +58,6 @@ const countFor = (category?: string) => category ? projects.filter((project) => 
               </div>
             </a>
             <div class="project-info">
-              <div class="portfolio-eyebrow">{project.org}</div>
               <h2><a class="project-title-link" href={`/portfolio/${project.slug}`}>{project.title}</a></h2>
               <p>{project.summary}</p>
               <div class="skills" aria-label="Project tags">{project.tags.map((tag) => <span class="skill-tag">{tag}</span>)}</div>
