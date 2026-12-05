@@ -8,6 +8,16 @@ const angles = new WeakMap<HTMLButtonElement, number>();
 const theme = () => window.willThemePreference || (system.matches ? 'dark' : 'light');
 const palette = () => document.documentElement.dataset.palette || 'original';
 const palettes = new Set(['original', 'cobalt', 'pine', 'violet']);
+type Mode = 'light' | 'dark';
+const backgroundDefaults: Record<Mode, string> = { light: '#e9e9e9', dark: '#17191a' };
+const backgrounds: Record<Mode, string | null> = { light: null, dark: null };
+const validBackground = (value: string | null): value is string => /^#[0-9a-f]{6}$/i.test(value || '');
+for (const mode of ['light', 'dark'] as const) {
+  try {
+    const stored = sessionStorage.getItem(`will-background-${mode}`);
+    if (validBackground(stored)) backgrounds[mode] = stored.toLowerCase();
+  } catch {}
+}
 function sync(animate = false) {
   const selected = theme();
   document.documentElement.dataset.theme = selected;
@@ -27,6 +37,25 @@ function sync(animate = false) {
   document.querySelectorAll<HTMLButtonElement>('[data-palette-mode]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.paletteMode === selected));
   });
+  syncBackground(selected);
+}
+function syncBackground(selected: Mode) {
+  const color = backgrounds[selected] || backgroundDefaults[selected];
+  if (backgrounds[selected]) document.documentElement.style.setProperty('--paper', color);
+  else document.documentElement.style.removeProperty('--paper');
+  document.querySelectorAll<HTMLInputElement>('[data-background-color]').forEach(input => { input.value = color; });
+  document.querySelectorAll<HTMLOutputElement>('[data-background-hex]').forEach(output => { output.value = color.toUpperCase(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-background-choice]').forEach(button => {
+    button.hidden = button.dataset.backgroundFor !== selected;
+    button.setAttribute('aria-pressed', String(!button.hidden && button.dataset.backgroundChoice === color));
+  });
+}
+function setBackground(value: string) {
+  if (!validBackground(value)) return;
+  const selected = theme();
+  backgrounds[selected] = value.toLowerCase();
+  try { sessionStorage.setItem(`will-background-${selected}`, backgrounds[selected]); } catch {}
+  syncBackground(selected);
 }
 function setTheme(selected: 'light' | 'dark') {
   window.willThemePreference = selected;
@@ -85,6 +114,16 @@ function init() {
     paletteControls.add(button);
     button.addEventListener('click', () => setTheme(button.dataset.paletteMode === 'dark' ? 'dark' : 'light'));
   });
+  document.querySelectorAll<HTMLInputElement>('[data-background-color]').forEach(input => {
+    if (paletteControls.has(input)) return;
+    paletteControls.add(input);
+    input.addEventListener('input', () => setBackground(input.value));
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-background-choice]').forEach(button => {
+    if (paletteControls.has(button)) return;
+    paletteControls.add(button);
+    button.addEventListener('click', () => setBackground(button.dataset.backgroundChoice || ''));
+  });
 }
 system.addEventListener('change', () => { if (!window.willThemePreference) sync(true); });
 addEventListener('storage', event => {
@@ -99,9 +138,21 @@ addEventListener('storage', event => {
     else document.documentElement.dataset.palette = selected;
     syncPalette();
   }
+  if (event.key === null) {
+    backgrounds.light = null;
+    backgrounds.dark = null;
+    syncBackground(theme());
+  } else if (event.key === 'will-background-light' || event.key === 'will-background-dark') {
+    const mode = event.key.endsWith('light') ? 'light' : 'dark';
+    backgrounds[mode] = validBackground(event.newValue) ? event.newValue.toLowerCase() : null;
+    syncBackground(theme());
+  }
 });
 document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent) => {
   event.newDocument.documentElement.dataset.theme = theme();
+  const background = backgrounds[theme()];
+  if (background) event.newDocument.documentElement.style.setProperty('--paper', background);
+  else event.newDocument.documentElement.style.removeProperty('--paper');
   if (palette() === 'original') event.newDocument.documentElement.removeAttribute('data-palette');
   else event.newDocument.documentElement.dataset.palette = palette();
 });

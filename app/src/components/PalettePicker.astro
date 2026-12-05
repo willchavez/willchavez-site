@@ -7,6 +7,14 @@ const palettes = [
   { id: "pine", name: "Pine", light: "#226b52", dark: "#8bd5aa" },
   { id: "violet", name: "Violet", light: "#72479d", dark: "#c7a1ee" },
 ];
+const backgrounds = [
+  { mode: "light", name: "Gray", color: "#e9e9e9" },
+  { mode: "light", name: "Soft gray", color: "#f4f4f4" },
+  { mode: "light", name: "White", color: "#ffffff" },
+  { mode: "dark", name: "Charcoal", color: "#17191a" },
+  { mode: "dark", name: "Graphite", color: "#242628" },
+  { mode: "dark", name: "Black", color: "#0f1011" },
+];
 ---
 <aside class="palette-preview" aria-label="Preview color palettes" data-palette-picker hidden>
   <details>
@@ -29,6 +37,21 @@ const palettes = [
         <div class="palette-preview-modes">
           <button type="button" data-palette-mode="light" aria-pressed="false">Light</button>
           <button type="button" data-palette-mode="dark" aria-pressed="false">Dark</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Page background</legend>
+        <div class="palette-preview-background">
+          <label for="preview-background-color">Custom color</label>
+          <input id="preview-background-color" type="color" value="#e9e9e9" data-background-color />
+          <output for="preview-background-color" data-background-hex>#E9E9E9</output>
+        </div>
+        <div class="palette-preview-backgrounds" role="group" aria-label="Suggested page backgrounds">
+          {backgrounds.map((background) => (
+            <button type="button" data-background-choice={background.color} data-background-for={background.mode} aria-pressed="false" hidden={background.mode === "dark"}>
+              <i style={`background:${background.color}`} aria-hidden="true"></i>{background.name}
+            </button>
+          ))}
         </div>
       </fieldset>
     </div>
