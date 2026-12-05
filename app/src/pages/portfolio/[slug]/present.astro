@@ -1,5 +1,6 @@
 ---
 import ThemeHead from "../../../components/ThemeHead.astro";
+import PalettePicker from "../../../components/PalettePicker.astro";
 import Analytics from '../../../components/Analytics.astro';
 import { portfolioProjects } from '../../../data/portfolio-projects';
 import { projectStories } from '../../../data/project-stories';
@@ -37,6 +38,7 @@ const imageFor = (src: string) => {
     <Analytics />
   </head>
   <body>
+    <PalettePicker />
     <header class="deck-toolbar">
       <a class="deck-exit" href={`/portfolio/${project.slug}`} aria-label={`Return to ${project.title} article`}>← Back to project</a>
       <span class="deck-project-name">{project.title}</span>

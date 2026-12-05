@@ -1,0 +1,36 @@
+---
+import "../styles/palette-picker.css";
+
+const palettes = [
+  { id: "original", name: "Current", light: "#9c4b2e", dark: "#df7955" },
+  { id: "cobalt", name: "Cobalt", light: "#285ac2", dark: "#8aafff" },
+  { id: "pine", name: "Pine", light: "#226b52", dark: "#8bd5aa" },
+  { id: "violet", name: "Violet", light: "#72479d", dark: "#c7a1ee" },
+];
+---
+<aside class="palette-preview" aria-label="Preview color palettes" data-palette-picker hidden>
+  <details>
+    <summary>Palette <strong data-palette-name>Current</strong></summary>
+    <div class="palette-preview-panel">
+      <fieldset>
+        <legend>Color direction</legend>
+        <div class="palette-preview-options">
+          {palettes.map((palette) => (
+            <label>
+              <input type="radio" name="preview-palette" value={palette.id} data-palette-choice checked={palette.id === "original"} />
+              <span class="palette-preview-swatches" aria-hidden="true"><i style={`background:${palette.light}`}></i><i style={`background:${palette.dark}`}></i></span>
+              <span>{palette.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Appearance</legend>
+        <div class="palette-preview-modes">
+          <button type="button" data-palette-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-palette-mode="dark" aria-pressed="false">Dark</button>
+        </div>
+      </fieldset>
+    </div>
+  </details>
+</aside>

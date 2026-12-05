@@ -1,0 +1,39 @@
+/* Preview-only color directions. The existing terracotta theme remains the default. */
+:root[data-theme="light"][data-palette="cobalt"] {
+  --paper: #f4f6f8; --ink: #172130; --muted: #566473; --rust: #285ac2;
+  --hairline: #d2dbe4; --fill: #285ac2; --fill-ink: #fff;
+  --palette-surface: #fff; --secondary-accent: #6a889d; --portrait-paper: #edf2f7;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 10%, var(--paper));
+}
+:root[data-theme="dark"][data-palette="cobalt"] {
+  --paper: #101820; --ink: #e8eef5; --muted: #afbdcb; --rust: #8aafff;
+  --hairline: #3b4a5c; --fill: #8aafff; --fill-ink: #101820;
+  --palette-surface: #1b2734; --secondary-accent: #7892a9; --portrait-paper: #edf2f7;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 12%, var(--paper));
+}
+:root[data-theme="light"][data-palette="pine"] {
+  --paper: #f4f7f2; --ink: #1a2923; --muted: #53675b; --rust: #226b52;
+  --hairline: #d2dfd4; --fill: #226b52; --fill-ink: #fff;
+  --palette-surface: #fbfdf9; --secondary-accent: #839f70; --portrait-paper: #edf3e8;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 10%, var(--paper));
+}
+:root[data-theme="dark"][data-palette="pine"] {
+  --paper: #101b17; --ink: #e8efe8; --muted: #b1c0b4; --rust: #8bd5aa;
+  --hairline: #3a5143; --fill: #8bd5aa; --fill-ink: #101b17;
+  --palette-surface: #1c2b23; --secondary-accent: #78906d; --portrait-paper: #edf3e8;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 12%, var(--paper));
+}
+:root[data-theme="light"][data-palette="violet"] {
+  --paper: #f7f5f9; --ink: #282032; --muted: #635b6c; --rust: #72479d;
+  --hairline: #ddd7e4; --fill: #72479d; --fill-ink: #fff;
+  --palette-surface: #fffafd; --secondary-accent: #8e83a8; --portrait-paper: #f2edf5;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 10%, var(--paper));
+}
+:root[data-theme="dark"][data-palette="violet"] {
+  --paper: #1b1722; --ink: #f0eaf4; --muted: #c0b4ca; --rust: #c7a1ee;
+  --hairline: #51435b; --fill: #c7a1ee; --fill-ink: #1b1722;
+  --palette-surface: #292131; --secondary-accent: #9583a4; --portrait-paper: #f2edf5;
+  --surface: var(--palette-surface); --wash: color-mix(in srgb, var(--secondary-accent) 12%, var(--paper));
+}
+:root[data-palette]:not([data-palette="original"]) .home-page { --home-card: var(--palette-surface); }
+:root[data-palette]:not([data-palette="original"]) .route-about .about-copy { --about-card: var(--palette-surface); }

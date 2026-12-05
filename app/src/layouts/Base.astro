@@ -7,6 +7,7 @@ import "../styles/tag-colors.css";
 import "../styles/card-hover.css";
 import "../styles/card-borders.css";
 import Nav from "../components/Nav.astro";
+import PalettePicker from "../components/PalettePicker.astro";
 import Analytics from "../components/Analytics.astro";
 import { ClientRouter } from "astro:transitions";
 import { getWriting, getEnjoying } from "../lib/content";
@@ -73,6 +74,7 @@ const jsonLd = {
   </head>
   <body class:list={[showHeading && "content-shell", `route-${current}`]}>
     <Nav current={current} counts={counts} alignment={navAlignment} />
+    <PalettePicker />
     <div class="page-content" transition:name="page-content">
     {showHeading && <div class:list={["page-head", !showPageTitle && "page-head-minimal"]}>
       <div>

@@ -3,8 +3,11 @@ declare global { interface Window { willThemePreference?: 'light' | 'dark' | nul
 const system = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const buttons = new WeakSet<HTMLButtonElement>();
+const paletteControls = new WeakSet<HTMLElement>();
 const angles = new WeakMap<HTMLButtonElement, number>();
 const theme = () => window.willThemePreference || (system.matches ? 'dark' : 'light');
+const palette = () => document.documentElement.dataset.palette || 'original';
+const palettes = new Set(['original', 'cobalt', 'pine', 'violet']);
 function sync(animate = false) {
   const selected = theme();
   document.documentElement.dataset.theme = selected;
@@ -21,9 +24,37 @@ function sync(animate = false) {
       button.style.setProperty('--orbit-angle', `${next}deg`);
     }
   });
+  document.querySelectorAll<HTMLButtonElement>('[data-palette-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.paletteMode === selected));
+  });
+}
+function setTheme(selected: 'light' | 'dark') {
+  window.willThemePreference = selected;
+  try { sessionStorage.setItem('will-theme', selected); } catch {}
+  sync(true);
+}
+function syncPalette() {
+  const selected = palette();
+  document.querySelectorAll<HTMLElement>('[data-palette-picker]').forEach(picker => {
+    picker.hidden = false;
+    picker.querySelectorAll<HTMLInputElement>('[data-palette-choice]').forEach(input => {
+      input.checked = input.value === selected;
+    });
+    const name = picker.querySelector<HTMLElement>('[data-palette-name]');
+    const choice = picker.querySelector<HTMLInputElement>(`[data-palette-choice][value="${selected}"]`);
+    if (name && choice) name.textContent = choice.parentElement?.lastElementChild?.textContent || 'Current';
+  });
+}
+function setPalette(selected: string) {
+  if (!palettes.has(selected)) return;
+  if (selected === 'original') delete document.documentElement.dataset.palette;
+  else document.documentElement.dataset.palette = selected;
+  try { sessionStorage.setItem('will-palette', selected); } catch {}
+  syncPalette();
 }
 function init() {
   sync();
+  syncPalette();
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach(button => {
     if (buttons.has(button)) return;
     buttons.add(button);
@@ -33,9 +64,7 @@ function init() {
     angles.set(button, angle);
     button.style.setProperty('--orbit-angle', `${reducedMotion.matches ? angle : angle - 110}deg`);
     button.addEventListener('click', () => {
-      window.willThemePreference = theme() === 'dark' ? 'light' : 'dark';
-      try { sessionStorage.setItem('will-theme', window.willThemePreference); } catch {}
-      sync(true);
+      setTheme(theme() === 'dark' ? 'light' : 'dark');
     });
     const image = button.querySelector('img');
     void (image?.decode().catch(() => {}) || Promise.resolve()).then(() => {
@@ -46,16 +75,35 @@ function init() {
       }));
     });
   });
+  document.querySelectorAll<HTMLInputElement>('[data-palette-choice]').forEach(input => {
+    if (paletteControls.has(input)) return;
+    paletteControls.add(input);
+    input.addEventListener('change', () => { if (input.checked) setPalette(input.value); });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-palette-mode]').forEach(button => {
+    if (paletteControls.has(button)) return;
+    paletteControls.add(button);
+    button.addEventListener('click', () => setTheme(button.dataset.paletteMode === 'dark' ? 'dark' : 'light'));
+  });
 }
 system.addEventListener('change', () => { if (!window.willThemePreference) sync(true); });
 addEventListener('storage', event => {
   try { if (event.storageArea !== sessionStorage) return; } catch { return; }
-  if (event.key !== 'will-theme' && event.key !== null) return;
-  window.willThemePreference = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
-  sync(true);
+  if (event.key === 'will-theme' || event.key === null) {
+    window.willThemePreference = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+    sync(true);
+  }
+  if (event.key === 'will-palette' || event.key === null) {
+    const selected = event.newValue && palettes.has(event.newValue) ? event.newValue : 'original';
+    if (selected === 'original') delete document.documentElement.dataset.palette;
+    else document.documentElement.dataset.palette = selected;
+    syncPalette();
+  }
 });
 document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent) => {
   event.newDocument.documentElement.dataset.theme = theme();
+  if (palette() === 'original') event.newDocument.documentElement.removeAttribute('data-palette');
+  else event.newDocument.documentElement.dataset.palette = palette();
 });
 document.addEventListener('astro:page-load', init);
 init();
