@@ -69,9 +69,11 @@
   .home-company-heading { flex-wrap: wrap; }
 }
 @media (max-width: 820px) {
-  .home-intro { grid-template-columns: 1fr; gap: 1.25rem; margin: 1.5rem 0 3rem; }
-  .home-intro h1 { font-size: clamp(2.5rem, 7.5vw, 3.6rem); }
-  .home-intro-aside { max-width: 34rem; }
+  .home-intro { grid-template-columns: 1fr; grid-template-areas: "hello" "aside" "actions"; gap: 1.25rem; margin: 1.5rem 0 3rem; }
+  .home-hello { display: contents; }
+  .home-intro h1 { grid-area: hello; font-size: clamp(2.5rem, 7.5vw, 3.6rem); }
+  .home-intro-aside { grid-area: aside; max-width: 34rem; }
+  .home-actions { grid-area: actions; margin-top: 0; }
   .home-summary { font-size: 1.1rem; }
   .home-projects { grid-template-columns: 1fr; gap: 1.25rem; }
   .home-project-image { aspect-ratio: 16 / 9; }
