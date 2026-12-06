@@ -16,7 +16,7 @@
 .home-section-head > a { flex-shrink: 0; font-size: .85rem; }
 .home-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .home-project { display: flex; flex-direction: column; padding: .8rem; }
-.home-project-image { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid color-mix(in srgb, var(--hairline) 75%, transparent); border-radius: 1rem; background: var(--media-surface, color-mix(in srgb, var(--rust) 9%, var(--paper))); }
+.home-project-image { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid color-mix(in srgb, var(--hairline) 75%, transparent); border-radius: calc(1.25rem - .8rem); background: var(--media-surface, color-mix(in srgb, var(--rust) 9%, var(--paper))); }
 .home-project-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 250ms ease; }
 .home-project:hover img { transform: scale(1.025); }
 .home-image-genui-bebop img { object-position: center 25%; }
@@ -24,13 +24,9 @@
 .home-project h3, .home-journal h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; margin: .35rem 0 .5rem; }
 .home-project h3 { margin-top: 0; }
 .home-project p, .home-journal p { color: var(--muted); line-height: 1.65; font-size: 1rem; }
-.home-project, .home-note, .home-enjoying, .home-company { background: var(--home-card); border: 1px solid var(--hairline); box-shadow: none; }
-.home-project { border-radius: calc(1rem + .8rem); }
-.home-note, .home-enjoying { border-radius: 1.25rem; }
-.home-note:has(.home-pick-cover), .home-enjoying:has(.home-pick-cover) { border-radius: calc(.5rem + 1.1rem); }
-.home-company { border-radius: 1.25rem; }
+.home-project, .home-note, .home-enjoying, .home-company { background: var(--home-card); border: 1px solid var(--hairline); border-radius: 1.25rem; box-shadow: none; }
 .home-project:hover, .home-note:hover, .home-enjoying:hover { border-color: var(--rust); }
-.home-project:focus-visible, .home-note:focus-visible, .home-enjoying:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.home-project:focus-visible, .home-note:focus-visible, .home-enjoying:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; border-radius: 1.25rem; }
 .home-history { margin-bottom: 3.5rem; }
 .home-companies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .home-company { padding: 1.25rem; }
@@ -53,7 +49,7 @@
 .home-note:last-child, .home-enjoying:last-child { margin-bottom: 0; }
 .home-note time { font-size: .8rem; color: var(--muted); }
 .home-note, .home-enjoying { display: flex; gap: .85rem; align-items: flex-start; }
-.home-pick-cover { flex: 0 0 3rem; width: 3rem; height: 3rem; border: 1px solid var(--image-border); border-radius: .5rem; object-fit: cover; }
+.home-pick-cover { flex: 0 0 3rem; width: 3rem; height: 3rem; border: 1px solid var(--image-border); border-radius: max(.35rem, calc(1.25rem - 1.1rem)); object-fit: cover; }
 .home-pick-copy { flex: 1; min-width: 0; }
 .home-journal .ent-heading { gap: .25rem .6rem; }
 .home-journal .enjoying-side-meta { grid-row: 1; }
