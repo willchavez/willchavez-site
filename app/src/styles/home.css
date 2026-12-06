@@ -95,4 +95,5 @@
 
 .home-button:hover, .home-button:focus-visible { background: color-mix(in srgb, var(--fill) 88%, var(--ink)); }
 .home-text-link { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .65rem; box-shadow: none; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--rust) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.home-actions .home-text-link, .home-actions .home-text-link::before { border-radius: 999px; }
 .home-closing .home-text-link { margin-left: -.65rem; }
