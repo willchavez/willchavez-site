@@ -24,9 +24,13 @@
 .home-project h3, .home-journal h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; margin: .35rem 0 .5rem; }
 .home-project h3 { margin-top: 0; }
 .home-project p, .home-journal p { color: var(--muted); line-height: 1.65; font-size: 1rem; }
-.home-project, .home-note, .home-enjoying, .home-company { background: var(--home-card); border: 1px solid var(--hairline); border-radius: 1.25rem; box-shadow: none; }
+.home-project, .home-note, .home-enjoying, .home-company { background: var(--home-card); border: 1px solid var(--hairline); box-shadow: none; }
+.home-project { border-radius: calc(1rem + .8rem); }
+.home-note, .home-enjoying { border-radius: 1.25rem; }
+.home-note:has(.home-pick-cover), .home-enjoying:has(.home-pick-cover) { border-radius: calc(.5rem + 1.1rem); }
+.home-company { border-radius: 1.25rem; }
 .home-project:hover, .home-note:hover, .home-enjoying:hover { border-color: var(--rust); }
-.home-project:focus-visible, .home-note:focus-visible, .home-enjoying:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; border-radius: 1.25rem; }
+.home-project:focus-visible, .home-note:focus-visible, .home-enjoying:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 .home-history { margin-bottom: 3.5rem; }
 .home-companies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .home-company { padding: 1.25rem; }
