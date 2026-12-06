@@ -23,7 +23,7 @@
 .note-list { display: grid; gap: 0; }
 .note-list li.note-card { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); align-items: center; gap: 1.3rem; margin: 0; padding: 1.25rem 0; border-bottom: 1px solid color-mix(in srgb, var(--rust) 20%, transparent); }
 .note-list li.note-card-text { grid-template-columns: minmax(0, 1fr); }
-.note-thumb { display: block; min-width: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 1rem; box-shadow: none; background: color-mix(in srgb, var(--paper) 90%, var(--rust) 10%); }
+.note-thumb { display: block; min-width: 0; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--image-border); border-radius: 1rem; box-shadow: none; background: color-mix(in srgb, var(--paper) 90%, var(--rust) 10%); }
 .note-thumb::before, .cover-link::before { display: none; }
 .note-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .note-card-copy { min-width: 0; }
@@ -56,7 +56,7 @@
 .enjoying-kind-options .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--rust) 10%, transparent); color: var(--ink); }
 .ent { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 1.1rem; padding: 0 0 1.8rem; align-items: start; }
 .ent[hidden] { display: none; }
-.ent .cover-link { display: block; grid-column: 1; grid-row: 1; box-shadow: none; border-radius: .65rem; }
+.ent .cover-link { display: block; grid-column: 1; grid-row: 1; border: 1px solid var(--image-border); box-shadow: none; border-radius: .65rem; overflow: hidden; }
 .ent .cover { display: block; grid-column: 1; grid-row: 1; width: 4.6rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .65rem; background: color-mix(in srgb, var(--rust) 10%, var(--paper)); }
 .ent[data-kind="book"] .cover { aspect-ratio: 2 / 3; }
 .ent[data-kind="paper"] .cover { object-position: top center; }
