@@ -52,36 +52,6 @@ function enhancePage() {
       const markWrap = (link) => link.classList.toggle("wrapped", link.getClientRects().length > 1);
       allLinks.forEach(markWrap);
 
-
-      allLinks.forEach((link) => {
-        if (enhanced.has(link)) return;
-        enhanced.add(link);
-        // Record where the pointer entered/left the link as a 0..1 fraction of
-        // the relevant line box (links can wrap, so pick the rect under the
-        // pointer). The CSS transform-origin uses it as the bloom origin.
-        const setOrigin = (event) => {
-          if (event.clientX == null) return;
-          let rect = null;
-          for (const r of link.getClientRects()) {
-            if (event.clientY >= r.top && event.clientY <= r.bottom) { rect = r; break; }
-          }
-          rect = rect || link.getBoundingClientRect();
-          if (!rect.width) return;
-          const o = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-          link.style.setProperty("--o", o.toFixed(4));
-        };
-        link.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { markWrap(link); setOrigin(event); } });
-        link.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") setOrigin(event); });
-        link.addEventListener("pointerdown", (event) => {
-          markWrap(link);
-          setOrigin(event); // touch tap: fill flashes from the tapped point
-          link.classList.add("pressed");
-        });
-        ["pointerup", "pointerleave", "pointercancel"].forEach((event) =>
-          link.addEventListener(event, () => link.classList.remove("pressed"))
-        );
-      });
-
 }
 document.addEventListener("astro:page-load", enhancePage);
 addEventListener("resize", () => {

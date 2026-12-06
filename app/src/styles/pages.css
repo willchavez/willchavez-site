@@ -80,8 +80,7 @@
 .paper-metadata { display: block; }
 .paper-publication-short { display: none; text-decoration: none; }
 .route-enjoying a::before { display: none; }
-.route-enjoying a.wrapped { background-image: none; background-size: 0 100%; }
-.route-enjoying a.wrapped:hover, .route-enjoying a.wrapped.pressed { background-size: 0 100%; --fo: 0; }
+.route-enjoying a.wrapped { background-image: none; }
 .ent .recorded { margin-top: 0; color: var(--muted); font-size: .78rem; white-space: nowrap; }
 .prose { max-width: 38rem; font-size: 1.08rem; line-height: 1.8; }
 .prose > * + * { margin-top: 1.2em; }

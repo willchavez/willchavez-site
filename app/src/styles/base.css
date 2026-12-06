@@ -36,18 +36,16 @@ p { line-height: 1.75; }
 ol, ul { padding-left: 1.2rem; }
 li { padding-left: .25rem; margin-bottom: .6rem; line-height: 1.75; }
 li::marker { color: var(--rust); }
-a { color: var(--ink); text-decoration: none; position: relative; isolation: isolate; box-shadow: inset 0 -1px color-mix(in srgb, var(--rust) 60%, transparent); transition: color 200ms ease; }
+a { color: var(--ink); text-decoration: none; position: relative; isolation: isolate; box-shadow: inset 0 -1px color-mix(in srgb, var(--rust) 60%, transparent); }
 @media (hover: none) {
   html body a, html body .chip, html body .pill > summary, html body .pill .menu a, html body .enjoying-kind-menu > summary { -webkit-tap-highlight-color: rgba(156, 75, 46, .18); }
 }
-a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--rust) 16%, transparent); border-radius: 6px 6px 0 0; opacity: 0; transform: scaleX(0); transform-origin: calc(var(--o, .5) * 100%) 50%; transition: transform 400ms cubic-bezier(.22, 1, .36, 1), opacity 250ms ease-out; }
-a.wrapped { box-decoration-break: clone; border-radius: 6px 6px 0 0; background-image: linear-gradient(color-mix(in srgb, var(--rust) calc(var(--fo, 0) * 16%), transparent), color-mix(in srgb, var(--rust) calc(var(--fo, 0) * 16%), transparent)); background-repeat: no-repeat; background-position: calc(var(--o, .5) * 100%) 100%; background-size: 0% 100%; transition: background-size 400ms ease, --fo 250ms ease-out; }
+a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--rust) 16%, transparent); opacity: 0; }
+a.wrapped { box-decoration-break: clone; background-image: linear-gradient(color-mix(in srgb, var(--rust) 16%, transparent), color-mix(in srgb, var(--rust) 16%, transparent)); background-repeat: no-repeat; background-size: 0 100%; }
 a.wrapped::before { content: none; }
-@property --fo { syntax: "<number>"; inherits: false; initial-value: 0; }
-a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; border-radius: 4px; }
-a.wrapped:focus-visible { border-radius: 0; }
-a:hover::before, a:focus-visible::before, a.pressed::before { opacity: 1; transform: scaleX(1); }
-a.wrapped:hover, a.wrapped:focus-visible, a.wrapped.pressed { background-size: 100% 100%; --fo: 1; }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; border-radius: 0; }
+a:hover::before, a:focus-visible::before, a:active::before { opacity: 1; }
+a.wrapped:hover, a.wrapped:focus-visible, a.wrapped:active { background-size: 100% 100%; }
 .footer { color: var(--muted); font-size: .9rem; line-height: 1.7; }
 .footer-grid { margin-top: 3rem; }
 .site-footer { flex: 0 0 auto; margin-top: 1.5rem; }
