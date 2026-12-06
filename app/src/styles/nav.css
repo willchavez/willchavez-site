@@ -21,7 +21,7 @@
 .pill > summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.6rem;
   min-height: 48px; padding: 0 1rem; border: 1px solid var(--rust); border-radius: 999px;
-  color: var(--rust); letter-spacing: -0.02em; user-select: none; -webkit-tap-highlight-color: transparent;
+  background: var(--palette-surface, #fff); color: var(--rust); letter-spacing: -0.02em; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .pill > summary::-webkit-details-marker { display: none; }
 .pill > summary::after {
@@ -32,7 +32,7 @@
 .pill > summary:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 .pill .menu {
   position: absolute; z-index: 20; top: 58px; left: 0; display: grid; gap: .4rem; min-width: 15rem; padding: .5rem;
-  background: var(--paper); border: 1px solid var(--rust); border-radius: 16px;
+  background: var(--palette-surface, #fff); border: 1px solid var(--rust); border-radius: 16px;
   box-shadow: 0 14px 30px color-mix(in srgb, var(--rust) 16%, transparent);
 }
 .topbar[data-alignment="center"] .pill { position: static; }
@@ -48,7 +48,7 @@
 .desktop-nav { display: none; }
 @media (min-width: 821px) {
   .pill { display: none; }
-  .desktop-nav { position: relative; isolation: isolate; display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--hairline); border-radius: 999px; }
+  .desktop-nav { position: relative; isolation: isolate; display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--palette-surface, #fff); }
   .desktop-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; }
   .desktop-nav a:hover { background: color-mix(in srgb, var(--rust) 8%, transparent); }
   .desktop-nav a { color: var(--ink); transition: background 180ms ease; }
