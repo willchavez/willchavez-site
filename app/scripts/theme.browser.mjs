@@ -27,7 +27,7 @@ try {
     await toggle.focus(); await page.keyboard.press('Enter');
     assert.equal(await page.locator('html').getAttribute('data-theme'), next);
     assert.equal(await page.evaluate(() => sessionStorage.getItem('will-theme')), next);
-    assert.equal(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(23, 25, 26)' : 'rgb(233, 233, 233)');
+    assert.equal(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(23, 25, 26)' : 'rgb(244, 244, 244)');
     assert.equal(await toggle.evaluate(e => e.style.getPropertyValue('--orbit-angle')), system === 'dark' ? '360deg' : '180deg');
     // Persisted nav must retain its orbit rather than replaying the sunrise.
     await page.locator('.desktop-nav a[href$="/about"]').click(); await page.waitForURL('**/about');
@@ -37,7 +37,7 @@ try {
     await page.reload(); assert.equal(await page.locator('html').getAttribute('data-theme'), next);
     await page.goto(base + '/portfolio/genui-bebop/present', { referer: base + '/about' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), next);
-    assert.equal(await page.locator('html').evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(23, 25, 26)' : 'rgb(233, 233, 233)');
+    assert.equal(await page.locator('html').evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(23, 25, 26)' : 'rgb(244, 244, 244)');
     await page.goto(base + '/enjoying', { referer: base + '/portfolio/genui-bebop/present' });
     const tag = page.locator('.ent[data-kind="film"] .enjoying-tag').first();
     assert.equal(await tag.evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(223, 121, 85)' : 'rgb(156, 75, 46)');

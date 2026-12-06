@@ -159,7 +159,7 @@
   .ent-heading-dated .recorded { min-width: 0; white-space: normal; text-align: right; }
   .route-notes main:has(.note-index) { max-width: 44rem; }
   .route-enjoying #list { display: grid; gap: .7rem; }
-  .route-enjoying #list .ent { padding: .9rem; border-radius: 1.1rem; background: color-mix(in srgb, var(--paper) 91%, var(--rust) 9%); }
+  .route-enjoying #list .ent { padding: .9rem; border-radius: 1.1rem; background: var(--palette-surface, #fff); }
   .route-enjoying #list .ent-titleline { line-height: 1.3; }
   .route-enjoying #list .ent a.t { text-decoration: none; }
   .route-enjoying #list .enjoying-meta { font-size: .78rem; }
@@ -169,7 +169,7 @@
   .route-enjoying #list .ent:has(> .cover-empty) { grid-template-columns: minmax(0, 1fr); }
   .route-enjoying #list .cover-empty { display: none; }
   .note-list { gap: .7rem; }
-  .note-list li.note-card { grid-template-columns: 3.8rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: .9rem; border: 0; border-radius: 1.1rem; background: color-mix(in srgb, var(--paper) 91%, var(--rust) 9%); }
+  .note-list li.note-card { grid-template-columns: 3.8rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: .9rem; border: 0; border-radius: 1.1rem; background: var(--palette-surface, #fff); }
   .note-list li.note-card-text { grid-template-columns: minmax(0, 1fr); }
   .note-thumb { border-radius: .75rem; }
   .note-card-heading { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .3rem .6rem; }
@@ -228,8 +228,8 @@
 /* Rounded list cards on larger screens. */
 @media (min-width: 641px) {
   .note-list { gap: .85rem; }
-  .note-list li.note-card { align-items: start; padding: 1.25rem; border: 0; border-radius: 1.35rem; background: color-mix(in srgb, var(--paper) 91%, var(--rust) 9%); }
+  .note-list li.note-card { align-items: start; padding: 1.25rem; border: 0; border-radius: 1.35rem; background: var(--palette-surface, #fff); }
   .route-enjoying #list { display: grid; gap: .85rem; }
-  .route-enjoying #list .ent { padding: 1.25rem; border-radius: 1.35rem; background: color-mix(in srgb, var(--paper) 91%, var(--rust) 9%); }
+  .route-enjoying #list .ent { padding: 1.25rem; border-radius: 1.35rem; background: var(--palette-surface, #fff); }
   .route-enjoying #list .ent a.t { text-decoration: none; }
 }

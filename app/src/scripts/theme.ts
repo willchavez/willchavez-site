@@ -9,7 +9,7 @@ const theme = () => window.willThemePreference || (system.matches ? 'dark' : 'li
 const palette = () => document.documentElement.dataset.palette || 'original';
 const palettes = new Set(['original', 'cobalt', 'pine', 'violet']);
 type Mode = 'light' | 'dark';
-const backgroundDefaults: Record<Mode, string> = { light: '#e9e9e9', dark: '#17191a' };
+const backgroundDefaults: Record<Mode, string> = { light: '#f4f4f4', dark: '#17191a' };
 const backgrounds: Record<Mode, string | null> = { light: null, dark: null };
 const validBackground = (value: string | null): value is string => /^#[0-9a-f]{6}$/i.test(value || '');
 for (const mode of ['light', 'dark'] as const) {

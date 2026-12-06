@@ -17,7 +17,7 @@ try {
   await page.locator('.palette-preview summary').click();
   for (const palette of ['original', 'cobalt', 'pine', 'violet']) {
     await page.locator(`[data-palette-choice][value="${palette}"]`).check();
-    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(233, 233, 233)');
+    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(244, 244, 244)');
     await page.locator('[data-palette-mode="dark"]').click();
     assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 25, 26)');
     await page.locator('[data-palette-mode="light"]').click();
@@ -66,7 +66,28 @@ try {
   assert.deepEqual(errors, []);
   await mobile.close();
   await context.close();
-  console.log('Palette and background switching, light/dark modes, navigation, presentations, reload, and mobile width passed.');
+
+  const surfaces = await browser.newContext({ colorScheme: 'light', viewport: { width: 1280, height: 900 } });
+  const surfacePage = await surfaces.newPage();
+  const backgroundOf = selector => surfacePage.locator(selector).first().evaluate(el => getComputedStyle(el).backgroundColor);
+  await surfacePage.goto(base + '/portfolio');
+  assert.equal(await backgroundOf('body'), 'rgb(244, 244, 244)');
+  assert.equal(await backgroundOf('#portfolio-results[data-view="grid"] .project-image'), 'rgb(255, 255, 255)');
+  await surfacePage.locator('.portfolio-view-toggle [data-layout-choice="list"]').click();
+  assert.equal(await backgroundOf('#portfolio-results[data-view="list"] .portfolio-card'), 'rgb(255, 255, 255)');
+  await surfacePage.goto(base + '/notes');
+  assert.equal(await backgroundOf('.note-list .note-card'), 'rgb(255, 255, 255)');
+  await surfacePage.goto(base + '/enjoying?view=list');
+  assert.equal(await backgroundOf('#enjoying-results[data-view="list"] #list .ent'), 'rgb(255, 255, 255)');
+  await surfacePage.goto(base + '/about');
+  for (const card of await surfacePage.locator('.about-cards .about-card').all()) {
+    assert.equal(await card.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+  }
+  await surfacePage.locator('.palette-preview summary').click();
+  await surfacePage.locator('[data-palette-mode="dark"]').click();
+  assert.equal(await backgroundOf('.about-cards .about-card'), 'rgb(37, 40, 42)');
+  await surfaces.close();
+  console.log('Palette, backgrounds, card surfaces, navigation, presentations, reload, and mobile width passed.');
 } finally {
   await browser.close();
 }

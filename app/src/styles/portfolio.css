@@ -20,7 +20,7 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
 #portfolio-results[data-view="list"] .project-open { position: static; isolation: auto; }
 #portfolio-results[data-view="list"] .project-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 #portfolio-results[data-view="list"] .project-title-link { position: relative; z-index: 2; }
-.project-image { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1.55; overflow: hidden; padding: 18px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--media-surface, color-mix(in srgb, var(--paper) 72%, var(--rust) 12%)); }
+.project-image { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1.55; overflow: hidden; padding: 18px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--palette-surface, #fff); }
 .portfolio-card.featured .project-image { aspect-ratio: 1.6; padding: 25px; }
 .project-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: .75rem; object-fit: contain; transition: transform 350ms ease; }
 .explore { position: absolute; right: 14px; bottom: 14px; padding: 6px 12px; border: 1px solid var(--hairline); border-radius: 22px; background: var(--paper); color: var(--ink); font-size: .8rem; opacity: 0; transform: translateY(5px); transition: opacity 180ms ease, transform 180ms ease; }
