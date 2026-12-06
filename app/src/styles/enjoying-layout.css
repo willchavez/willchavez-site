@@ -2,6 +2,8 @@
 .enjoying-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
 .enjoying-filters { flex: 1; min-width: 0; }
 .enjoying-filters #kind-tabs { margin: 0; }
+.enjoying-filters #kind-tabs .chip { display: inline-flex; align-items: center; gap: .35em; }
+.enjoying-filters #kind-tabs .chip-count { margin-left: 0; }
 .enjoying-filters .enjoying-kind-menu { margin: 0; }
 .enjoying-filters .enjoying-filter-label, .enjoying-filters .enjoying-current-kind { display: inline-flex; align-items: center; gap: .4em; }
 .enjoying-filters #kind-current-icon:empty { display: none; }
