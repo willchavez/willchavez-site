@@ -1,9 +1,8 @@
 .route-work .topbar { margin-bottom: 2.5rem; }
 .route-work main { max-width: none; }
 .home-page { --home-card: var(--palette-surface, #fffdfa); }
-.home-intro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2.5rem; margin: 1.5rem 0 4rem; }
-.home-kicker { color: var(--muted); font-size: .8rem; }
-.home-intro h1 { margin: .7rem 0 0; font-size: clamp(2.5rem, 4.2vw, 3.3rem); letter-spacing: -.055em; line-height: 1.06; }
+.home-intro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: start; gap: 2.5rem; margin: 1.5rem 0 4rem; }
+.home-intro h1 { margin: 0; font-size: clamp(2.5rem, 4.2vw, 3.3rem); letter-spacing: -.055em; line-height: 1.06; }
 .home-summary { font-size: 1.2rem; line-height: 1.6; }
 .home-personal { margin-top: .8rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; font-size: .9rem; }
