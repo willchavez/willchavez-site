@@ -3,6 +3,7 @@ import { contentExcerpt } from "../../lib/excerpt";
 import EnjoyingHeading from "../../components/EnjoyingHeading.astro";
 import Base from "../../layouts/Base.astro";
 import ViewToggle from "../../components/ViewToggle.astro";
+import EnjoyingKindIcon from "../../components/EnjoyingKindIcon.astro";
 import "../../styles/enjoying-layout.css";
 import Empty from "../../components/Empty.astro";
 import SoundCloud from "../../components/SoundCloud.astro";
@@ -22,13 +23,13 @@ const tilePattern = ["lead", "compact", "visual", "text", "compact", "visual", "
             {KINDS.map((k) => {
               const count = kindCount(k);
               const label = KIND_PLURAL[k].charAt(0).toUpperCase() + KIND_PLURAL[k].slice(1);
-              return <button class="chip" type="button" data-kind={k} data-label={label} aria-pressed="false">{label}<span class="chip-count" data-count hidden={count === 0}>{count || ""}</span></button>;
+              return <button class="chip" type="button" data-kind={k} data-label={label} aria-pressed="false"><span class="enjoying-filter-label"><EnjoyingKindIcon kind={k} />{label}</span><span class="chip-count" data-count hidden={count === 0}>{count || ""}</span></button>;
             })}
           </div>
 
           <details class="enjoying-kind-menu" id="kind-menu">
             <summary aria-label="Filter enjoying items by type">
-              <span id="kind-current">All</span>
+              <span class="enjoying-current-kind"><span id="kind-current-icon" aria-hidden="true"></span><span id="kind-current">All</span></span>
               <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" /></svg>
             </summary>
             <div class="enjoying-kind-options" role="group" aria-label="Filter by type">
@@ -36,7 +37,7 @@ const tilePattern = ["lead", "compact", "visual", "text", "compact", "visual", "
               {KINDS.map((k) => {
                 const count = kindCount(k);
                 const label = KIND_PLURAL[k].charAt(0).toUpperCase() + KIND_PLURAL[k].slice(1);
-                return <button class="chip" type="button" data-kind={k} data-label={label} aria-pressed="false">{label}<span class="chip-count" data-count hidden={count === 0}>{count || ""}</span></button>;
+                return <button class="chip" type="button" data-kind={k} data-label={label} aria-pressed="false"><span class="enjoying-filter-label"><EnjoyingKindIcon kind={k} />{label}</span><span class="chip-count" data-count hidden={count === 0}>{count || ""}</span></button>;
               })}
             </div>
           </details>
@@ -128,7 +129,12 @@ const tilePattern = ["lead", "compact", "visual", "text", "compact", "visual", "
     });
     kindBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
     const currentLabel = document.getElementById("kind-current");
-    if (currentLabel) currentLabel.textContent = kindBtns.find((b) => b.dataset.kind === kind)?.dataset.label || "All";
+    if (currentLabel) {
+      const selected = kindBtns.find((b) => b.dataset.kind === kind);
+      currentLabel.textContent = selected?.dataset.label || "All";
+      const icon = selected?.querySelector(".enjoying-filter-icon")?.cloneNode(true);
+      document.getElementById("kind-current-icon")?.replaceChildren(...(icon ? [icon] : []));
+    }
     show("empty-list", rows.length === 0);
     show("empty-filter", rows.length > 0 && shown === 0);
   };

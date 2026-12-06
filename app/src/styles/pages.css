@@ -51,8 +51,8 @@
 .enjoying-kind-menu { display: none; }
 .enjoying-kind-menu > summary { list-style: none; }
 .enjoying-kind-menu > summary::-webkit-details-marker { display: none; }
-.enjoying-kind-menu > summary svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
-.enjoying-kind-menu[open] > summary svg { transform: rotate(180deg); }
+.enjoying-kind-menu > summary > svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
+.enjoying-kind-menu[open] > summary > svg { transform: rotate(180deg); }
 .enjoying-kind-menu > summary:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 .enjoying-kind-options { display: grid; gap: .2rem; }
 .enjoying-kind-options .chip { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; }

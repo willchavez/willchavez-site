@@ -3,6 +3,9 @@
 .enjoying-filters { flex: 1; min-width: 0; }
 .enjoying-filters #kind-tabs { margin: 0; }
 .enjoying-filters .enjoying-kind-menu { margin: 0; }
+.enjoying-filters .enjoying-filter-label, .enjoying-filters .enjoying-current-kind { display: inline-flex; align-items: center; gap: .4em; }
+.enjoying-filters #kind-current-icon:empty { display: none; }
+.enjoying-filters .enjoying-filter-icon { display: block; flex: 0 0 auto; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 820px) {
   .enjoying-filters .enjoying-kind-menu { width: min(100%, 19rem); }
 }
