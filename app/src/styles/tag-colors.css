@@ -1,7 +1,7 @@
-/* Match the active navigation pairing: one borderless tag color per theme. */
+/* Keep informational labels quieter than the active navigation and controls. */
 :is(.enjoying-tag, .metadata-kind[data-kind], .note-topic, .skill-tag) {
-  background: var(--fill);
-  color: var(--fill-ink);
+  background: color-mix(in srgb, var(--ink) 13%, var(--palette-surface, var(--paper)));
+  color: var(--ink);
   border: 0;
   box-shadow: none;
 }

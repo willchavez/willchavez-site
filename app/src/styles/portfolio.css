@@ -114,7 +114,7 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
   #portfolio-results .project-info h2 { margin: 0; font-size: 1.08rem; font-weight: 400; letter-spacing: -.025em; line-height: 1.3; }
   #portfolio-results .project-info p { display: -webkit-box; overflow: hidden; margin-top: .4rem; font-size: .95rem; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
   #portfolio-results .portfolio-card .skills { display: none; }
-  #portfolio-results .skill-tag { min-height: 22px; padding: .15rem .45rem; background: var(--fill); color: var(--fill-ink); font-size: .65rem; }
+  #portfolio-results .skill-tag { min-height: 22px; padding: .15rem .45rem; font-size: .65rem; }
 }
 
 /* Frame each preview around a useful part of the interface. */
@@ -215,7 +215,7 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
 
 /* Compact, borderless labels, matching the shape and scale of Notes topics. */
 #portfolio-results[data-view="list"] .portfolio-card .skills { display: flex; gap: .35rem; }
-#portfolio-results .skill-tag { min-height: 26px; padding: .15rem .58rem; border: 0; font-size: .7rem; line-height: 1.2; background: var(--fill); color: var(--fill-ink); }
+#portfolio-results .skill-tag { min-height: 26px; padding: .15rem .58rem; border: 0; font-size: .7rem; line-height: 1.2; }
 @media (max-width: 640px) {
   #portfolio-results .skill-tag { min-height: 22px; padding: .12rem .48rem; font-size: .65rem; }
 }
