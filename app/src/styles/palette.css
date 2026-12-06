@@ -1,4 +1,5 @@
 /* Keep the canvas and large surfaces neutral while comparing accent colors. */
+:root { --hover-neutral: color-mix(in srgb, var(--ink) 8%, var(--palette-surface, var(--paper))); }
 :root:not([data-theme]):not([data-palette]),
 :root[data-theme="light"]:not([data-palette]),
 :root[data-theme="light"][data-palette] {

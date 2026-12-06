@@ -42,11 +42,10 @@
 .chip:hover { background: color-mix(in srgb, var(--rust) 13%, transparent); }
 .chip[aria-pressed="true"] { background: var(--fill); color: var(--fill-ink); }
 #kind-tabs { margin-bottom: 2.5rem; }
-#kind-tabs, .enjoying-kind-menu { --filter-hover: color-mix(in srgb, var(--ink) 8%, var(--palette-surface, var(--paper))); }
 #kind-tabs .chip { background: transparent; color: var(--muted); }
 #kind-tabs .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--rust) 10%, transparent); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) {
-  #kind-tabs .chip:hover:not([aria-pressed="true"]) { background: var(--filter-hover); color: var(--ink); }
+  #kind-tabs .chip:hover:not([aria-pressed="true"]) { background: var(--hover-neutral); color: var(--ink); }
 }
 .chip:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 .enjoying-kind-menu { display: none; }
@@ -202,7 +201,7 @@
   .enjoying-kind-options .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--rust) 9%, transparent); color: var(--ink); }
   @media (hover: hover) and (pointer: fine) {
     .enjoying-kind-menu > summary:hover,
-    .enjoying-kind-options .chip:hover:not([aria-pressed="true"]) { background: var(--filter-hover); color: var(--ink); }
+    .enjoying-kind-options .chip:hover:not([aria-pressed="true"]) { background: var(--hover-neutral); color: var(--ink); }
   }
   @media (hover: none) {
     .enjoying-kind-options .chip:hover:not([aria-pressed="true"]) { background: transparent; }

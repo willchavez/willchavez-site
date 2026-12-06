@@ -67,7 +67,7 @@ a.project-title-link, a.project-title-link.wrapped { box-shadow: none; color: in
   .portfolio-filters .enjoying-kind-options .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--rust) 9%, transparent); color: var(--ink); }
   @media (hover: hover) and (pointer: fine) {
     .portfolio-filters .enjoying-kind-menu > summary:hover,
-    .portfolio-filters .enjoying-kind-options .chip:hover:not([aria-pressed="true"]) { background: var(--filter-hover); color: var(--ink); }
+    .portfolio-filters .enjoying-kind-options .chip:hover:not([aria-pressed="true"]) { background: var(--hover-neutral); color: var(--ink); }
   }
 }
 @media (max-width: 520px) {
