@@ -1,5 +1,6 @@
 ---
 import '../styles/palette.css';
+import '../styles/font-choices.css';
 ---
 <!-- Resolve before paint. Manual choices last for this visit, not forever. -->
 <script is:inline>
@@ -24,6 +25,10 @@ import '../styles/palette.css';
     try {
       const palette = sessionStorage.getItem('will-palette');
       if (['cobalt', 'pine', 'violet'].includes(palette)) document.documentElement.dataset.palette = palette;
+    } catch {}
+    try {
+      const font = sessionStorage.getItem('will-font');
+      if (['newsreader', 'literata', 'lora', 'alegreya', 'ebgaramond', 'fraunces', 'dmsans', 'manrope', 'plusjakartasans', 'spacegrotesk'].includes(font)) document.documentElement.dataset.font = font;
     } catch {}
   })();
 </script>

@@ -1,5 +1,6 @@
 ---
 import "../styles/palette-picker.css";
+import { fontChoices } from "../data/font-choices";
 
 const palettes = [
   { id: "original", name: "Current", light: "#9c4b2e", dark: "#df7955" },
@@ -16,7 +17,7 @@ const backgrounds = [
   { mode: "dark", name: "Black", color: "#0f1011" },
 ];
 ---
-<aside class="palette-preview" aria-label="Preview color palettes" data-palette-picker hidden>
+<aside class="palette-preview" aria-label="Preview colors and typography" data-palette-picker hidden>
   <details>
     <summary>Palette <strong data-palette-name>Current</strong></summary>
     <div class="palette-preview-panel">
@@ -28,6 +29,18 @@ const backgrounds = [
               <input type="radio" name="preview-palette" value={palette.id} data-palette-choice checked={palette.id === "original"} />
               <span class="palette-preview-swatches" aria-hidden="true"><i style={`background:${palette.light}`}></i><i style={`background:${palette.dark}`}></i></span>
               <span>{palette.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Type family</legend>
+        <div class="palette-preview-options palette-preview-fonts">
+          {fontChoices.map((font) => (
+            <label>
+              <input type="radio" name="preview-font" value={font.id} data-font-choice checked={font.id === "source-serif"} />
+              <span class="font-choice-name" style={`font-family:${font.family}`}>{font.name}</span>
+              <small>{font.kind}</small>
             </label>
           ))}
         </div>

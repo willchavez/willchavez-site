@@ -1,4 +1,3 @@
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900; font-display: block; src: url('/fonts/source-serif-4-latin.woff2') format('woff2'); }
 * { box-sizing: border-box; }
 :root { color-scheme: light dark; --paper: #f7f5f2; --ink: #1a1a1a; --muted: #655e58; --rust: #9c4b2e; --hairline: #ddd5cd; --surface: #fffdfa; --wash: color-mix(in srgb, var(--secondary-accent, #708876) 10%, var(--paper)); }
 @media (prefers-color-scheme: dark) {
@@ -6,7 +5,7 @@
 }
 :root[data-theme="dark"] { --paper: #171411; --ink: #e8e0d6; --muted: #b9ada0; --rust: #df7955; --hairline: #514237; --surface: #241e19; }
 
-html { font: 17px 'Source Serif 4', Georgia, serif; background: var(--paper); color: var(--ink); }
+html { font: 17px var(--site-font); background: var(--paper); color: var(--ink); }
 body { margin: 0; }
 button, a, summary { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration-color: var(--rust); text-underline-offset: .2em; }
@@ -31,7 +30,7 @@ button:disabled { opacity: .35; cursor: default; }
 /* Hash-targeted slides are reading containers; controls keep their focus rings. */
 .slide:focus-visible { outline: none; }
 .slide-copy { min-width: 0; max-width: 62rem; }
-.slide-section { margin: 0 0 1rem; color: var(--rust); font: 600 .72rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.slide-section { margin: 0 0 1rem; color: var(--rust); font: 600 .72rem/1.4 var(--site-font); text-transform: uppercase; letter-spacing: .1em; }
 h1, h2 { margin: 0; font-weight: 450; letter-spacing: -.045em; text-wrap: balance; }
 h1 { font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.06; max-width: 15ch; }
 h2 { font-size: clamp(2rem, 3.7vw, 3.7rem); line-height: 1.13; max-width: 22ch; }
@@ -145,7 +144,7 @@ html[data-presentation] .deck-controls { position: relative; display: flex; alig
 /* Role and collaboration read as parallel facts, rather than a labeled list. */
 .slide-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin: 1.75rem 0 0; }
 .slide-details > div { border-top: 1px solid var(--hairline); padding-top: 1rem; min-width: 0; }
-.slide-details dt { color: var(--rust); font: 600 .8rem/1.4 system-ui, sans-serif; margin-bottom: .65rem; }
+.slide-details dt { color: var(--rust); font: 600 .8rem/1.4 var(--site-font); margin-bottom: .65rem; }
 .slide-details dd { margin: 0; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.5; }
 .slide-links { margin-top: 1.5rem; font-size: 1.1rem; }
 body:has(.slide-title:not([hidden])) .deck-project-name { visibility: hidden; }

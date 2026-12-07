@@ -1,4 +1,4 @@
-.palette-preview { position: fixed; z-index: 100; right: clamp(1rem, 3vw, 2rem); bottom: 1rem; font: 400 .85rem/1.4 system-ui, sans-serif; }
+.palette-preview { position: fixed; z-index: 100; right: clamp(1rem, 3vw, 2rem); bottom: 1rem; font: 400 .85rem/1.4 var(--site-font); }
 .palette-preview[hidden] { display: none; }
 .palette-preview details { position: relative; }
 .palette-preview summary { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .55rem .85rem; list-style: none; border: 1px solid var(--hairline); border-radius: 999px; background: var(--paper); color: var(--muted); box-shadow: 0 6px 20px #0002; cursor: pointer; user-select: none; }
@@ -17,6 +17,10 @@
 .palette-preview-options input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--rust); }
 .palette-preview-swatches { display: inline-flex; overflow: hidden; width: 2rem; height: 1.15rem; border: 1px solid var(--hairline); border-radius: 999px; }
 .palette-preview-swatches i { width: 50%; height: 100%; }
+.palette-preview-fonts { display: grid; gap: .2rem; }
+.palette-preview-fonts label { justify-content: space-between; }
+.palette-preview-fonts .font-choice-name { flex: 1; font-size: 1rem; }
+.palette-preview-fonts small { color: var(--muted); font-size: .7rem; white-space: nowrap; }
 .palette-preview-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; }
 .palette-preview-modes button { min-height: 40px; border: 1px solid var(--hairline); border-radius: .55rem; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 .palette-preview-modes button[aria-pressed="true"] { border-color: var(--fill); background: var(--fill); color: var(--fill-ink); }

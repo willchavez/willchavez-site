@@ -45,8 +45,8 @@ body:has(.work-page) .nav a, body:has(.work-page) .pill summary { text-transform
 
 /* Quiet: a narrower, mostly typographic page with circular list markers. */
 body:has([data-direction="quiet"]) { max-width: 920px; }
-.work-page[data-direction="quiet"] { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-[data-direction="quiet"] h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(3.5rem, 7vw, 5.2rem); }
+.work-page[data-direction="quiet"] { font-family: var(--site-font); }
+[data-direction="quiet"] h1 { font-size: clamp(3.5rem, 7vw, 5.2rem); }
 [data-direction="quiet"] .work-lead { font-size: 1.45rem; max-width: 32rem; line-height: 1.5; }
 [data-direction="quiet"] .work-summary { font-size: .94rem; }
 [data-direction="quiet"] .work-role { grid-template-columns: 1fr; gap: .4rem; padding-left: 1.4rem; position: relative; }

@@ -1,4 +1,5 @@
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+import { fontChoices } from '../data/font-choices';
 declare global { interface Window { willThemePreference?: 'light' | 'dark' | null } }
 const system = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,6 +9,8 @@ const angles = new WeakMap<HTMLButtonElement, number>();
 const theme = () => window.willThemePreference || (system.matches ? 'dark' : 'light');
 const palette = () => document.documentElement.dataset.palette || 'original';
 const palettes = new Set(['original', 'cobalt', 'pine', 'violet']);
+const font = () => document.documentElement.dataset.font || 'source-serif';
+const fonts = new Set<string>(fontChoices.map(choice => choice.id));
 type Mode = 'light' | 'dark';
 const backgroundDefaults: Record<Mode, string> = { light: '#f4f4f4', dark: '#17191a' };
 const backgrounds: Record<Mode, string | null> = { light: null, dark: null };
@@ -81,9 +84,23 @@ function setPalette(selected: string) {
   try { sessionStorage.setItem('will-palette', selected); } catch {}
   syncPalette();
 }
+function syncFont() {
+  const selected = font();
+  document.querySelectorAll<HTMLInputElement>('[data-font-choice]').forEach(input => {
+    input.checked = input.value === selected;
+  });
+}
+function setFont(selected: string) {
+  if (!fonts.has(selected)) return;
+  if (selected === 'source-serif') delete document.documentElement.dataset.font;
+  else document.documentElement.dataset.font = selected;
+  try { sessionStorage.setItem('will-font', selected); } catch {}
+  syncFont();
+}
 function init() {
   sync();
   syncPalette();
+  syncFont();
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach(button => {
     if (buttons.has(button)) return;
     buttons.add(button);
@@ -108,6 +125,11 @@ function init() {
     if (paletteControls.has(input)) return;
     paletteControls.add(input);
     input.addEventListener('change', () => { if (input.checked) setPalette(input.value); });
+  });
+  document.querySelectorAll<HTMLInputElement>('[data-font-choice]').forEach(input => {
+    if (paletteControls.has(input)) return;
+    paletteControls.add(input);
+    input.addEventListener('change', () => { if (input.checked) setFont(input.value); });
   });
   document.querySelectorAll<HTMLButtonElement>('[data-palette-mode]').forEach(button => {
     if (paletteControls.has(button)) return;
@@ -138,6 +160,12 @@ addEventListener('storage', event => {
     else document.documentElement.dataset.palette = selected;
     syncPalette();
   }
+  if (event.key === 'will-font' || event.key === null) {
+    const selected = event.newValue && fonts.has(event.newValue) ? event.newValue : 'source-serif';
+    if (selected === 'source-serif') delete document.documentElement.dataset.font;
+    else document.documentElement.dataset.font = selected;
+    syncFont();
+  }
   if (event.key === null) {
     backgrounds.light = null;
     backgrounds.dark = null;
@@ -155,6 +183,8 @@ document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent
   else event.newDocument.documentElement.style.removeProperty('--paper');
   if (palette() === 'original') event.newDocument.documentElement.removeAttribute('data-palette');
   else event.newDocument.documentElement.dataset.palette = palette();
+  if (font() === 'source-serif') event.newDocument.documentElement.removeAttribute('data-font');
+  else event.newDocument.documentElement.dataset.font = font();
 });
 document.addEventListener('astro:page-load', init);
 init();

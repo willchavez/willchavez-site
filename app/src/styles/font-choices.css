@@ -1,0 +1,24 @@
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: block; src: url("/fonts/source-serif-4-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif Fallback"; src: local("Georgia"); size-adjust: 108.59%; ascent-override: 95.41%; descent-override: 30.85%; line-gap-override: 0%; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/fonts/newsreader-latin.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("/fonts/literata-latin.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/lora-latin.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/alegreya-latin.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/ebgaramond-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/fraunces-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("/fonts/dmsans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/manrope-latin.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plusjakartasans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/spacegrotesk-latin.woff2") format("woff2"); }
+
+:root { --site-font: "Source Serif 4", "Source Serif Fallback", Georgia, serif; }
+:root[data-font="newsreader"] { --site-font: "Newsreader", Georgia, serif; }
+:root[data-font="literata"] { --site-font: "Literata", Georgia, serif; }
+:root[data-font="lora"] { --site-font: "Lora", Georgia, serif; }
+:root[data-font="alegreya"] { --site-font: "Alegreya", Georgia, serif; }
+:root[data-font="ebgaramond"] { --site-font: "EB Garamond", Georgia, serif; }
+:root[data-font="fraunces"] { --site-font: "Fraunces", Georgia, serif; }
+:root[data-font="dmsans"] { --site-font: "DM Sans", Arial, sans-serif; }
+:root[data-font="manrope"] { --site-font: "Manrope", Arial, sans-serif; }
+:root[data-font="plusjakartasans"] { --site-font: "Plus Jakarta Sans", Arial, sans-serif; }
+:root[data-font="spacegrotesk"] { --site-font: "Space Grotesk", Arial, sans-serif; }

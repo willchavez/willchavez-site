@@ -117,7 +117,7 @@
 .note-reading .note-detail-meta { padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, var(--rust) 20%, transparent); }
 .prose .synth-demo { margin: 1.8rem 0; overflow: hidden; border-radius: 1rem; background: #d7d7d3; }
 .synth-demo iframe { display: block; width: 100%; height: 840px; border: 0; background: #d7d7d3; }
-.synth-demo figcaption { padding: .7rem 1rem; color: #555550; font-family: Arial, Helvetica, sans-serif; font-size: .76rem; line-height: 1.45; }
+.synth-demo figcaption { padding: .7rem 1rem; color: #555550; font-family: var(--site-font); font-size: .76rem; line-height: 1.45; }
 .synth-project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1.4rem 0; }
 .synth-project-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .45rem 1rem; border: 1px solid color-mix(in srgb, var(--rust) 24%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--rust) 8%, var(--paper)); box-shadow: none; font-size: .9rem; transition: background 180ms ease, border-color 180ms ease; }
 .synth-project-links a:hover, .synth-project-links a:focus-visible { background: color-mix(in srgb, var(--rust) 15%, var(--paper)); border-color: color-mix(in srgb, var(--rust) 48%, transparent); }
