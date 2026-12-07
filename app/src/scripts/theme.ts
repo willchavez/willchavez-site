@@ -9,7 +9,7 @@ const angles = new WeakMap<HTMLButtonElement, number>();
 const theme = () => window.willThemePreference || (system.matches ? 'dark' : 'light');
 const palette = () => document.documentElement.dataset.palette || 'original';
 const palettes = new Set(['original', 'cobalt', 'pine', 'violet']);
-const font = () => document.documentElement.dataset.font || 'source-serif';
+const font = () => document.documentElement.dataset.font || 'dmsans';
 const fonts = new Set<string>(fontChoices.map(choice => choice.id));
 type Mode = 'light' | 'dark';
 const backgroundDefaults: Record<Mode, string> = { light: '#f4f4f4', dark: '#17191a' };
@@ -92,7 +92,7 @@ function syncFont() {
 }
 function setFont(selected: string) {
   if (!fonts.has(selected)) return;
-  if (selected === 'source-serif') delete document.documentElement.dataset.font;
+  if (selected === 'dmsans') delete document.documentElement.dataset.font;
   else document.documentElement.dataset.font = selected;
   try { sessionStorage.setItem('will-font', selected); } catch {}
   syncFont();
@@ -161,8 +161,8 @@ addEventListener('storage', event => {
     syncPalette();
   }
   if (event.key === 'will-font' || event.key === null) {
-    const selected = event.newValue && fonts.has(event.newValue) ? event.newValue : 'source-serif';
-    if (selected === 'source-serif') delete document.documentElement.dataset.font;
+    const selected = event.newValue && fonts.has(event.newValue) ? event.newValue : 'dmsans';
+    if (selected === 'dmsans') delete document.documentElement.dataset.font;
     else document.documentElement.dataset.font = selected;
     syncFont();
   }
@@ -183,7 +183,7 @@ document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent
   else event.newDocument.documentElement.style.removeProperty('--paper');
   if (palette() === 'original') event.newDocument.documentElement.removeAttribute('data-palette');
   else event.newDocument.documentElement.dataset.palette = palette();
-  if (font() === 'source-serif') event.newDocument.documentElement.removeAttribute('data-font');
+  if (font() === 'dmsans') event.newDocument.documentElement.removeAttribute('data-font');
   else event.newDocument.documentElement.dataset.font = font();
 });
 document.addEventListener('astro:page-load', init);

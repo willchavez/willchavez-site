@@ -1,6 +1,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { color-scheme: light dark; --paper: #f7f5f2; --ink: #1a1a1a; --muted: #655e58; --rust: #9c4b2e; --hairline: #ddd5cd; --portrait-paper: #f1ebe3; }
-html, body { background: var(--paper); color: var(--ink); font-family: var(--site-font); font-size: 17px; font-optical-sizing: auto; font-variant-numeric: oldstyle-nums; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--site-font); font-size: 17px; font-optical-sizing: auto; font-variant-numeric: normal; }
 button, input, select, textarea { font-family: inherit; }
 html { scrollbar-gutter: stable; }
 /* Keep navigation still; give the reading area a small, quick entrance. */

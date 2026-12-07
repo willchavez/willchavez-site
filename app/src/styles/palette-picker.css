@@ -21,6 +21,7 @@
 .palette-preview-fonts label { justify-content: space-between; }
 .palette-preview-fonts .font-choice-name { flex: 1; font-size: 1rem; }
 .palette-preview-fonts small { color: var(--muted); font-size: .7rem; white-space: nowrap; }
+.palette-preview-font-note { margin: .45rem .3rem 0; color: var(--muted); font-size: .7rem; line-height: 1.4; }
 .palette-preview-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; }
 .palette-preview-modes button { min-height: 40px; border: 1px solid var(--hairline); border-radius: .55rem; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 .palette-preview-modes button[aria-pressed="true"] { border-color: var(--fill); background: var(--fill); color: var(--fill-ink); }

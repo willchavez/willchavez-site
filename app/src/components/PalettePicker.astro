@@ -38,12 +38,13 @@ const backgrounds = [
         <div class="palette-preview-options palette-preview-fonts">
           {fontChoices.map((font) => (
             <label>
-              <input type="radio" name="preview-font" value={font.id} data-font-choice checked={font.id === "source-serif"} />
+              <input type="radio" name="preview-font" value={font.id} data-font-choice checked={font.id === "dmsans"} />
               <span class="font-choice-name" style={`font-family:${font.family}`}>{font.name}</span>
               <small>{font.kind}</small>
             </label>
           ))}
         </div>
+        <p class="palette-preview-font-note">Helvetica and Arial use fonts on your device, so their appearance may vary by operating system.</p>
       </fieldset>
       <fieldset>
         <legend>Appearance</legend>
