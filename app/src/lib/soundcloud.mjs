@@ -33,7 +33,7 @@ export async function soundCloudPlayer(value, fetchURL = fetch) {
   const src = new URL("https://w.soundcloud.com/player/");
   src.search = new URLSearchParams({
     url: url.href,
-    color: "#9c4b2e",
+    color: "#285ac2",
     auto_play: "false",
     show_comments: "false",
     show_artwork: "true",

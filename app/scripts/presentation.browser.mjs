@@ -60,10 +60,10 @@ try {
       await page.goto(`${base}/portfolio/${slug}/present`);
       const stage = await page.locator('.deck').boundingBox();
       assert(Math.abs(stage.x) < 1 && Math.abs(stage.width - width) < 1, 'presentation background fills wide viewport');
-      assert.match(await page.locator('.deck').evaluate(e => getComputedStyle(e).backgroundImage), /linear-gradient/, 'title wash covers the full stage');
+      assert.equal(await page.locator('.deck').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(243, 243, 243)', 'title wash covers the full stage');
       assert((await page.locator('[data-slide]:visible').boundingBox()).width <= 1600, 'slide content remains bounded');
       await page.keyboard.press('ArrowRight');
-      assert.equal(await page.locator('.deck').evaluate(e => getComputedStyle(e).backgroundImage), 'none', 'title wash clears on other slides');
+      assert.notEqual(await page.locator('.deck').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(243, 243, 243)', 'title wash clears on other slides');
       assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth));
     }
   }

@@ -1,31 +1,24 @@
-/* Keep the canvas and large surfaces neutral while comparing accent colors. */
-:root { --hover-neutral: color-mix(in srgb, var(--ink) 8%, var(--palette-surface, var(--paper))); }
-:root:not([data-theme]):not([data-palette]),
-:root[data-theme="light"]:not([data-palette]),
-:root[data-theme="light"][data-palette] {
-  --paper: #f4f4f4; --ink: #1c1e20; --muted: #5b6064; --hairline: #d0d2d3;
+/* Cobalt on a soft gray canvas, with the preview's dark companion colors. */
+:root {
+  --paper: #f4f4f4; --ink: #1c1e20; --muted: #5b6064; --rust: #285ac2; --hairline: #d0d2d3;
   --fill: var(--rust); --fill-ink: #fff; --palette-surface: #fff;
   --media-surface: #f7f7f7; --section-surface: #f3f3f3;
   --portrait-paper: #f1f1f1; --surface: var(--palette-surface); --wash: var(--section-surface);
-}
-:root[data-theme="dark"]:not([data-palette]),
-:root[data-theme="dark"][data-palette] {
-  --paper: #17191a; --ink: #ebeded; --muted: #b3b8ba; --hairline: #424749;
-  --fill: var(--rust); --fill-ink: #17191a; --palette-surface: #25282a;
-  --media-surface: #2c3032; --section-surface: #202325;
-  --portrait-paper: #f1f1f1; --surface: var(--palette-surface); --wash: var(--section-surface);
+  --hover-neutral: color-mix(in srgb, var(--ink) 8%, var(--palette-surface));
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]):not([data-palette]) {
-    --paper: #17191a; --ink: #ebeded; --muted: #b3b8ba; --hairline: #424749;
+  :root:not([data-theme="light"]) {
+    --paper: #17191a; --ink: #ebeded; --muted: #b3b8ba; --rust: #8aafff; --hairline: #424749;
     --fill: var(--rust); --fill-ink: #17191a; --palette-surface: #25282a;
     --media-surface: #2c3032; --section-surface: #202325;
     --portrait-paper: #f1f1f1; --surface: var(--palette-surface); --wash: var(--section-surface);
+    --hover-neutral: color-mix(in srgb, var(--ink) 8%, var(--palette-surface));
   }
 }
-:root[data-theme="light"][data-palette="cobalt"] { --rust: #285ac2; }
-:root[data-theme="dark"][data-palette="cobalt"] { --rust: #8aafff; }
-:root[data-theme="light"][data-palette="pine"] { --rust: #226b52; }
-:root[data-theme="dark"][data-palette="pine"] { --rust: #8bd5aa; }
-:root[data-theme="light"][data-palette="violet"] { --rust: #72479d; }
-:root[data-theme="dark"][data-palette="violet"] { --rust: #c7a1ee; }
+:root[data-theme="dark"] {
+  --paper: #17191a; --ink: #ebeded; --muted: #b3b8ba; --rust: #8aafff; --hairline: #424749;
+  --fill: var(--rust); --fill-ink: #17191a; --palette-surface: #25282a;
+  --media-surface: #2c3032; --section-surface: #202325;
+  --portrait-paper: #f1f1f1; --surface: var(--palette-surface); --wash: var(--section-surface);
+  --hover-neutral: color-mix(in srgb, var(--ink) 8%, var(--palette-surface));
+}

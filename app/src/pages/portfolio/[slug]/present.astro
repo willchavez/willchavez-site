@@ -1,6 +1,5 @@
 ---
 import ThemeHead from "../../../components/ThemeHead.astro";
-import PalettePicker from "../../../components/PalettePicker.astro";
 import Analytics from '../../../components/Analytics.astro';
 import { portfolioProjects } from '../../../data/portfolio-projects';
 import { projectStories } from '../../../data/project-stories';
@@ -34,11 +33,10 @@ const imageFor = (src: string) => {
     <meta name="description" content={`A presentation of ${project.title}: context, contributions, collaboration, explorations, and outcomes.`} />
     <link rel="canonical" href={new URL(`/portfolio/${project.slug}`, Astro.site ?? 'https://willchavez.com')} />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <Analytics />
   </head>
   <body>
-    <PalettePicker />
     <header class="deck-toolbar">
       <a class="deck-exit" href={`/portfolio/${project.slug}`} aria-label={`Return to ${project.title} article`}>← Back to project</a>
       <span class="deck-project-name">{project.title}</span>

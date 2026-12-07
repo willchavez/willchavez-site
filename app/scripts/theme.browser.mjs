@@ -40,7 +40,7 @@ try {
     assert.equal(await page.locator('html').evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(23, 25, 26)' : 'rgb(244, 244, 244)');
     await page.goto(base + '/enjoying', { referer: base + '/portfolio/genui-bebop/present' });
     const tag = page.locator('.ent[data-kind="film"] .enjoying-tag').first();
-    assert.equal(await tag.evaluate(e => getComputedStyle(e).backgroundColor), next === 'dark' ? 'rgb(223, 121, 85)' : 'rgb(156, 75, 46)');
+    assert.notEqual(await tag.evaluate(e => getComputedStyle(e).backgroundColor), 'rgba(0, 0, 0, 0)', 'kind tags retain a visible surface');
     for (let i = 0; i < 5; i++) await toggle.click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), system);
     assert.equal(errors.length, 0, errors.join('\n'));

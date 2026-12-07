@@ -1,9 +1,5 @@
 * { box-sizing: border-box; }
-:root { color-scheme: light dark; --paper: #f7f5f2; --ink: #1a1a1a; --muted: #655e58; --rust: #9c4b2e; --hairline: #ddd5cd; --surface: #fffdfa; --wash: color-mix(in srgb, var(--secondary-accent, #708876) 10%, var(--paper)); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --paper: #171411; --ink: #e8e0d6; --muted: #b9ada0; --rust: #df7955; --hairline: #514237; --surface: #241e19; }
-}
-:root[data-theme="dark"] { --paper: #171411; --ink: #e8e0d6; --muted: #b9ada0; --rust: #df7955; --hairline: #514237; --surface: #241e19; }
+:root { color-scheme: light dark; }
 
 html { font: 17px var(--site-font); background: var(--paper); color: var(--ink); }
 body { margin: 0; }
@@ -115,7 +111,7 @@ html[data-presentation] .deck-controls { position: relative; display: flex; alig
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print {
   @page { size: A4 landscape; margin: 12mm; }
-  :root { color-scheme: light; --paper: #fff; --ink: #1a1a1a; --muted: #655e58; --rust: #9c4b2e; --hairline: #ddd5cd; --surface: #fff; }
+  :root, :root[data-theme="dark"] { color-scheme: light; --paper: #fff; --ink: #1c1e20; --muted: #5b6064; --rust: #285ac2; --hairline: #d0d2d3; --surface: #fff; --wash: #f3f3f3; }
   html, html[data-presentation] body { height: auto; overflow: visible; display: block; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .deck-toolbar, html[data-presentation] .deck-controls, .sr-only { display: none; }
   html[data-presentation] .deck { overflow: visible; max-width: none; }
