@@ -49,6 +49,7 @@
 .home-note time { font-size: .8rem; color: var(--muted); }
 .home-note, .home-enjoying { display: flex; gap: .85rem; align-items: flex-start; }
 .home-pick-cover { flex: 0 0 3rem; width: 3rem; height: 3rem; border: 1px solid var(--image-border); border-radius: max(.35rem, calc(1.25rem - 1.1rem)); object-fit: cover; }
+.home-enjoying[data-kind="book"] .home-pick-cover { height: 4.5rem; object-fit: contain; }
 .home-pick-copy { flex: 1; min-width: 0; }
 .home-journal .ent-heading { gap: .25rem .6rem; }
 .home-journal .enjoying-side-meta { grid-row: 1; }
