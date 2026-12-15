@@ -4,7 +4,19 @@
 set -e
 cd "$(dirname "$0")"
 npm ci
-npm run build
+npm audit
+node --test scripts/hover-nav.test.mjs scripts/soundcloud.test.mjs
+./node_modules/.bin/astro build
 for f in CNAME favicon.ico portfolio.html projects.html fonts img css js dist portfolio blog; do
   [ -e "../$f" ] && cp -rn "../$f" dist/ || true
 done
+
+python3 scripts/preview.py > /tmp/preview.log 2>&1 &
+server=$!
+trap 'kill "$server"' EXIT
+export CHROMIUM_PATH=$(command -v google-chrome)
+failed=0
+for test in theme presentation analytics nav:position nav nav:pixels; do
+  npm run "test:$test" -- http://127.0.0.1:4321 || failed=1
+done
+exit "$failed"
