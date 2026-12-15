@@ -17,6 +17,9 @@ try {
       const style = document.createElement('style');
       style.textContent = '.desktop-nav { background-color: #ddd !important; }';
       document.head.append(style);
+      document.addEventListener('astro:before-swap', event => {
+        event.newDocument.head.append(style.cloneNode(true));
+      });
     });
   });
   await page.goto(`${base}/portfolio`);
