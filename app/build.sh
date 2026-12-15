@@ -3,9 +3,9 @@
 # without overwriting anything Astro made. Output: app/dist
 set -e
 cd "$(dirname "$0")"
-npm install --package-lock-only --ignore-scripts
+npm install @astrojs/markdown-remark --package-lock-only --ignore-scripts
 npm update --package-lock-only --ignore-scripts fast-xml-parser
-node -e 'console.log(JSON.stringify(require("./package-lock.json").packages["node_modules/css-what"]))'
+node -e 'for (const [key,value] of Object.entries(require("./package-lock.json").packages)) console.log("LOCKENTRY",JSON.stringify([key,value]))'
 npm audit || true
 npm ci
 npm run build
