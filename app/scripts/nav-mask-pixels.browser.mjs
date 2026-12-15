@@ -10,6 +10,15 @@ assert(Number.isFinite(cpuRate) && cpuRate >= 1, 'NAV_CPU_RATE must be at least 
 const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }), args: ['--no-sandbox'] });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+  // The white nav surface otherwise matches the selected label exactly.
+  // Use a distinct test surface while preserving label colors and clipping.
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '.desktop-nav { background-color: #ddd !important; }';
+      document.head.append(style);
+    });
+  });
   await page.goto(`${base}/portfolio`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -82,6 +91,6 @@ try {
   }
   console.log(JSON.stringify({ cpuRate, frames: frames.length, lightTextPixelsChecked: textPixels, badFrames: bad }));
   assert(textPixels > 100, 'capture includes contrasting label pixels');
-  assert.equal(violations, 0, 'rendered text must never be light outside the brown pill or dark inside it');
+  assert.equal(violations, 0, 'rendered text must never be light outside the selection pill or dark inside it');
   console.log(`Live paint mask: uninterrupted animation and interrupted clicks passed with ${cpuRate}× CPU throttling.`);
 } finally { await browser.close(); }
