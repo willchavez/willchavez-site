@@ -1,5 +1,6 @@
 ---
 import ThemeHead from "../components/ThemeHead.astro";
+import MotionPreview from "../components/MotionPreview.astro";
 import "../styles/base.css";
 import "../styles/nav.css";
 import "../styles/pages.css";
@@ -50,6 +51,9 @@ const jsonLd = {
 <html lang="en" transition:animate="none">
   <head>
     <ThemeHead />
+    <script is:inline>
+      (() => { try { document.documentElement.dataset.motionMode = sessionStorage.getItem("motion-preview-mode") === "current" ? "current" : "proposed"; document.documentElement.dataset.motionSpeed = sessionStorage.getItem("motion-preview-speed") === "slow" ? "slow" : "normal"; } catch { document.documentElement.dataset.motionMode = "proposed"; } })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -100,6 +104,7 @@ const jsonLd = {
         </ul>
       </div>
     </footer>
+    <MotionPreview />
     <script>
       import "../scripts/site.js";
       import "../scripts/image-viewer";

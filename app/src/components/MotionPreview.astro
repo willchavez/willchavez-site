@@ -1,0 +1,58 @@
+---
+import "../styles/motion-preview.css";
+---
+<aside class="motion-lab" data-motion-lab transition:persist="motion-preview-lab" aria-label="Preview motion system">
+  <section id="motion-lab-panel" class="motion-lab-panel" hidden aria-labelledby="motion-lab-title">
+    <header class="motion-lab-header">
+      <div><p class="motion-lab-kicker">Site preview</p><h2 id="motion-lab-title">Motion lab</h2></div>
+      <button class="motion-lab-close" type="button" data-motion-close aria-label="Close motion lab">×</button>
+    </header>
+    <p class="motion-lab-intro">Switch the motion on this site, then try each small interaction.</p>
+    <fieldset class="motion-mode"><legend>Motion system</legend>
+      <label><input type="radio" name="motion-mode" value="current" />Current</label>
+      <label><input type="radio" name="motion-mode" value="proposed" checked />Proposed</label>
+    </fieldset>
+    <label class="motion-speed-label" for="motion-speed">Playback speed
+      <select id="motion-speed"><option value="normal">1×</option><option value="slow">⅓× · Slow</option></select>
+    </label>
+    <p class="motion-reduced" data-motion-reduced hidden>Reduced motion is on. State changes remain instant.</p>
+    <div class="motion-lab-tabs" role="group" aria-label="Choose motion example">
+      <button type="button" aria-pressed="true" data-motion-example="menu">Menu</button>
+      <button type="button" aria-pressed="false" data-motion-example="list">List</button>
+      <button type="button" aria-pressed="false" data-motion-example="card">Card</button>
+      <button type="button" aria-pressed="false" data-motion-example="press">Press</button>
+    </div>
+    <div class="motion-lab-stage">
+      <div class="motion-example" data-motion-scene="menu">
+        <button class="motion-demo-trigger" type="button" aria-expanded="false" aria-controls="motion-demo-menu">Options <span aria-hidden="true">⌄</span></button>
+        <div class="motion-demo-menu" id="motion-demo-menu" hidden>
+          <button type="button">Overview</button><button type="button">Projects</button><button type="button">Enjoying</button>
+        </div>
+      </div>
+      <div class="motion-example" data-motion-scene="list" hidden>
+        <div class="motion-example-list"><div>Music <span>01</span></div><div>Film <span>02</span></div><div>Books <span>03</span></div></div>
+        <button class="motion-demo-action" type="button" data-motion-list>Reorder list</button>
+      </div>
+      <div class="motion-example" data-motion-scene="card" hidden>
+        <button class="motion-demo-card" type="button" aria-expanded="false">
+          <span class="motion-demo-card-art" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="motion-demo-card-copy"><strong>Design details</strong><span>Open project</span></span>
+        </button>
+      </div>
+      <div class="motion-example" data-motion-scene="press" hidden>
+        <button class="motion-demo-action motion-demo-save" type="button" data-motion-save>Save preference</button>
+        <span class="motion-demo-status" role="status">Nothing saved yet</span>
+      </div>
+    </div>
+    <p class="motion-lab-explanation" data-motion-explanation>Menu opens from its trigger at 95% scale, then settles.</p>
+    <dl class="motion-lab-tokens" aria-label="Proposed duration tokens">
+      <div><dt>Press</dt><dd>100ms</dd></div><div><dt>Enter</dt><dd>200ms</dd></div><div><dt>Exit</dt><dd>160ms</dd></div>
+      <div><dt>Move</dt><dd>300ms</dd></div><div><dt>Shared</dt><dd>350ms</dd></div><div><dt>Stagger</dt><dd>30ms</dd></div>
+    </dl>
+    <p class="motion-lab-note">Examples isolate each technique; the selected mode also applies to supported site controls.</p>
+  </section>
+  <button class="motion-lab-launch" data-motion-launch type="button" aria-expanded="false" aria-controls="motion-lab-panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c4 0 4-10 9-10s5 10 9 10M3 12h2m14 0h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Motion <span data-motion-indicator>Proposed</span></button>
+</aside>
+<script>
+  import "../scripts/motion-preview";
+</script>

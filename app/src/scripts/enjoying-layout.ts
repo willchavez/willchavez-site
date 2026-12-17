@@ -1,4 +1,5 @@
 import { createCardMotion } from './card-motion';
+import { proposedMotion } from './motion-settings';
 
 /** Keep natural-height grid cards and animate changes without moving DOM order. */
 export function initEnjoyingLayout(results: HTMLElement) {
@@ -45,7 +46,7 @@ export function initEnjoyingLayout(results: HTMLElement) {
   };
   const schedule = () => { if (active && !frame) frame = requestAnimationFrame(measure); };
   // FLIP snapshots and ghost copies are costly for this growing collection.
-  const motion = createCardMotion(results, container, cards, { measure, enabled: () => cards.length <= 80 });
+  const motion = createCardMotion(results, container, cards, { measure, enabled: () => cards.length <= (proposedMotion() ? 400 : 80) });
   const { change } = motion;
   const applyView = () => {
     const activeView = mobile.matches ? 'list' : view;

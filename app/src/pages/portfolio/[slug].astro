@@ -28,11 +28,11 @@ const labelFor = (label: string) => label.replace(/<[^>]*>/g, "").replace(/[â†’â
   <article class="portfolio-project" data-opening={story.opening}>
     <header class="project-heading">
       <div class="project-actions"><a class="back" data-project-back href="/portfolio"><svg class="icon-arrow-left" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.5 8h-9m0 0 4-4m-4 4 4 4" /></svg>Back to Projects</a><a class="project-present" data-project-present data-astro-reload href={`/portfolio/${project.slug}/present`}><svg class="icon-presentation" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="14" rx="1.5" /><path d="m10 7 5 3-5 3z" class="icon-presentation-play" /><path d="M12 17v4m-4 0h8" /></svg>Present project</a></div>
-      <h1>{project.title}</h1>
+      <h1 data-motion-project={project.slug} data-motion-kind="title">{project.title}</h1>
       <p class="portfolio-project-summary">{project.summary}</p>
       <dl class="portfolio-context"><div><dt>My role</dt><dd>{story.role}</dd></div><div><dt>Project context</dt><dd>{story.status}{story.affiliation && ","}{story.affiliation && <span class="project-context-affiliation">{story.affiliation}</span>}</dd></div></dl>
     </header>
-    {story.leadImage && <div class="project-opening-visual"><ProjectFigure image={imageFor(story.leadImage)} caption={story.captions[story.leadImage]} priority /></div>}
+    {story.leadImage && <div class="project-opening-visual" data-motion-project={story.leadImage === project.cover ? project.slug : undefined} data-motion-kind="art"><ProjectFigure image={imageFor(story.leadImage)} caption={story.captions[story.leadImage]} priority /></div>}
     <div class="project-chapters">
       {story.sections.map((section, index) => <section class:list={["project-chapter", index === 0 && story.opening === "paired" && "project-chapter-paired"]}>
         <div class="project-chapter-copy"><h2>{section.title}</h2><p>{section.body}</p></div>
