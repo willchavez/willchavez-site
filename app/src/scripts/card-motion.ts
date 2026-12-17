@@ -1,5 +1,4 @@
 import '../styles/card-motion.css';
-import { motion as tokens } from './motion-settings';
 type Bounds = { left: number; top: number; width: number; height: number; opacity: number };
 type Options = { measure?: () => void; enabled?: () => boolean };
 
@@ -44,10 +43,7 @@ export function createCardMotion(results: HTMLElement, container: HTMLElement, c
     }
     measure();
     // Capture painted positions before cancelling a rapid, unfinished shuffle.
-    // Retain only nearby painted cards. The full
-    // collection still participates in layout, never in off-screen animation.
-    const snapshots = cards.filter(card => !card.hidden).map(card => [card, bounds(card)] as const);
-    const before = new Map(snapshots.filter(([, rect]) => nearViewport(rect)));
+    const before = new Map(cards.filter(card => !card.hidden).map(card => [card, bounds(card)]));
     const oldHeight = results.offsetHeight;
     cancelMotion(false);
     const current = revision;
@@ -77,8 +73,8 @@ export function createCardMotion(results: HTMLElement, container: HTMLElement, c
       container.append(ghost); ghosts.add(ghost);
       pending.push(play(ghost, [
         { opacity: rect.opacity, transform: 'scale(1)' },
-        { opacity: 0, transform: 'scale(.97)' },
-      ], { duration: tokens.exit, easing: tokens.exitEase }));
+        { opacity: 0, transform: 'scale(.9)' },
+      ], { duration: 180, easing: 'ease-out' }));
     });
     let entering = 0;
     cards.filter(card => !card.hidden).forEach(card => {
@@ -94,12 +90,12 @@ export function createCardMotion(results: HTMLElement, container: HTMLElement, c
         pending.push(play(card, [
           { transformOrigin: 'top left', transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: previous.opacity },
           { transformOrigin: 'top left', transform: 'none', opacity: 1 },
-        ], { duration: tokens.move, easing: tokens.moveEase }));
+        ], { duration: 460, easing: 'cubic-bezier(.22, .7, .16, 1)' }));
       } else {
         pending.push(play(card, [
-          { transform: 'translateY(6px) scale(.97)', opacity: 0 },
+          { transform: 'translateY(12px) scale(.94)', opacity: 0 },
           { transform: 'none', opacity: 1 },
-        ], { duration: tokens.enter, delay: Math.min(entering++ * tokens.stagger, 120), easing: tokens.enterEase }));
+        ], { duration: 320, delay: Math.min(entering++ * 22, 132), easing: 'cubic-bezier(.22, .7, .16, 1)' }));
       }
     });
     await Promise.allSettled(pending);

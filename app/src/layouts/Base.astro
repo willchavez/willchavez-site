@@ -6,7 +6,6 @@ import "../styles/pages.css";
 import "../styles/tag-colors.css";
 import "../styles/card-hover.css";
 import "../styles/card-borders.css";
-import "../styles/motion.css";
 import Nav from "../components/Nav.astro";
 import Analytics from "../components/Analytics.astro";
 import { ClientRouter } from "astro:transitions";
@@ -48,7 +47,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en" data-motion-system transition:animate="none">
+<html lang="en" transition:animate="none">
   <head>
     <ThemeHead />
     <meta charset="UTF-8" />
@@ -103,7 +102,6 @@ const jsonLd = {
     </footer>
     <script>
       import "../scripts/site.js";
-      import "../scripts/project-motion";
       import "../scripts/image-viewer";
     </script>
   </body>

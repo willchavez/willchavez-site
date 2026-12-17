@@ -163,20 +163,3 @@ The header avatar toggles light/dark mode. It follows the OS until the visitor c
 `ThemeAvatar.astro` layers the generated transparent portrait over hills, sky, stars, and a shared sun/moon orbit. The visible celestial body rises on a full page load; each toggle advances the orbit half a turn. Reduced-motion visitors get an immediate change. With JavaScript disabled, the original home-link portrait and OS theme remain available.
 
 Run `CHROMIUM_PATH=/usr/bin/chromium npm --prefix app run test:theme -- BASE_URL` against a built site to check animation, saved/system themes, keyboard/mobile use, page persistence, presentations, tags/logos, blocked storage, and the no-JavaScript fallback. Production Analytics requests are intercepted by the test.
-
-## Motion system
-
-The production site uses the approved motion system by default; the experimental
-lab and speed controls remain preview-only. The shared values live in
-`app/src/styles/motion.css` and `app/src/scripts/motion-settings.ts`:
-press 100ms, enter 200ms, exit 160ms, reposition 300ms, shared-element 350ms,
-and stagger 30ms. The day/night avatar retains its own expressive timing.
-
-Menus use native disclosures and anchor their motion to the trigger. Enjoying
-and project filtering animate nearby cards only, with a cutoff for very large
-collections. Project navigation uses a single shared title or matching image
-where appropriate on wider screens; unsupported browsers use normal navigation.
-The image viewer preserves its dialog semantics and returns focus to its opener.
-Reduced-motion preferences suppress nonessential transitions.
-
-When validating a deployment, check menu and filter interactions, project navigation, image-viewer open/close, and reduced-motion behavior. No preview controls should be rendered.

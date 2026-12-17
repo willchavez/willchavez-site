@@ -1,15 +1,9 @@
 import '../styles/image-viewer.css';
-import { motion, motionEnabled } from './motion-settings';
 
 let viewer: HTMLDialogElement | null = null;
 let opener: HTMLElement | null = null;
 let priorOverflow = '';
 let generation = 0;
-let viewerAnimations: Animation[] = [];
-let closing = false;
-const cancelViewerMotion = () => { viewerAnimations.forEach(a => a.cancel()); viewerAnimations = []; };
-const visibleRect = (r: DOMRect) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-const fromRect = (from: DOMRect, to: DOMRect) => 'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+from.width/to.width+','+from.height/to.height+')';
 let animationManifest: Promise<Record<string, string>> | undefined;
 
 function togglePlayback() {
@@ -59,8 +53,6 @@ async function loadAnimation(url: string, request: number) {
 
 function closeViewer() {
   if (!viewer?.open) return;
-  closing = false;
-  cancelViewerMotion();
   generation++;
   const video = viewer.querySelector('video')!;
   video.onloadeddata = null;
@@ -76,30 +68,14 @@ function closeViewer() {
   opener?.focus({ preventScroll: true });
 }
 
-function requestCloseViewer() {
-  if (!viewer?.open || closing) return;
-  if (!motionEnabled() || !opener?.isConnected) { closeViewer(); return; }
-  const media = viewer.querySelector<HTMLElement>('video:not([hidden]), img:not([hidden])');
-  const from = media?.getBoundingClientRect();
-  const to = opener.getBoundingClientRect();
-  if (!media || !from || !visibleRect(from) || !visibleRect(to)) { closeViewer(); return; }
-  closing = true;
-  cancelViewerMotion();
-  const request = generation;
-  const duration = Math.round(motion.shared * .8);
-  const geometry = media.animate([{transform:'none', transformOrigin:'top left'}, {transform:fromRect(to,from),transformOrigin:'top left',opacity:0}], {duration,easing:motion.moveEase,fill:'both'});
-  viewerAnimations.push(geometry, viewer.animate([{backgroundColor:'#17191af5'},{backgroundColor:'transparent'}],{duration,easing:motion.exitEase,fill:'both'}));
-  void geometry.finished.catch(()=>{}).then(()=>{ if (closing && generation === request) closeViewer(); });
-}
 function openImage(source: HTMLImageElement) {
-  const sourceRect = source.getBoundingClientRect();
   if (!viewer?.isConnected) {
     viewer = document.createElement('dialog');
     viewer.className = 'image-viewer';
     viewer.setAttribute('aria-label', 'Enlarged image');
     viewer.innerHTML = '<button class="image-viewer-close" type="button" aria-label="Close enlarged image">Close ×</button><figure><img alt=""><video muted loop playsinline preload="metadata" hidden aria-label="Enlarged animation"></video><figcaption id="image-viewer-caption"></figcaption><button class="image-viewer-playback" type="button" hidden>Pause animation</button></figure>';
     document.body.append(viewer);
-    viewer.addEventListener('click', requestCloseViewer);
+    viewer.addEventListener('click', closeViewer);
     viewer.querySelector('.image-viewer-playback')!.addEventListener('click', event => {
       event.stopPropagation();
       togglePlayback();
@@ -110,7 +86,7 @@ function openImage(source: HTMLImageElement) {
     video.addEventListener('pause', updatePlayback);
     viewer.addEventListener('cancel', event => {
       event.preventDefault();
-      requestCloseViewer();
+      closeViewer();
     });
   }
   const image = viewer.querySelector('img')!;
@@ -130,24 +106,7 @@ function openImage(source: HTMLImageElement) {
   priorOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = 'hidden';
   viewer.showModal();
-  const request = ++generation;
-  if (motionEnabled() && visibleRect(sourceRect)) {
-    const dialog = viewer;
-    const duration = motion.shared;
-    // Fade the overlay while expanding the decoded image from the thumbnail.
-    const backdrop = dialog.animate([{backgroundColor:'transparent'},{backgroundColor:'#17191af5'}],{duration,easing:motion.enterEase});
-    viewerAnimations.push(backdrop);
-    const run = () => {
-      if (!dialog.open || closing || request !== generation || !motionEnabled()) return;
-      const destination = image.getBoundingClientRect();
-      if (!visibleRect(destination)) return;
-      const a = image.animate([{transform:fromRect(sourceRect,destination),transformOrigin:'top left',opacity:.8},{transform:'none',transformOrigin:'top left',opacity:1}],{duration,easing:motion.moveEase});
-      viewerAnimations.push(a);
-    };
-    if (image.complete && image.naturalWidth) run();
-    else void image.decode().then(run).catch(()=>{});
-  }
-  void loadAnimation(image.src, request);
+  void loadAnimation(image.src, ++generation);
 }
 
 function enhanceImages() {
@@ -177,11 +136,10 @@ document.addEventListener('keydown', event => {
   }
   if (event.key === 'Escape') {
     event.preventDefault();
-    requestCloseViewer();
+    closeViewer();
   }
   event.stopImmediatePropagation();
 }, true);
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (closing) closeViewer(); else cancelViewerMotion(); });
 document.addEventListener('astro:before-swap', closeViewer);
 document.addEventListener('astro:page-load', enhanceImages);
 enhanceImages();
