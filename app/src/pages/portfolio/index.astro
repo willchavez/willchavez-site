@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ViewToggle from "../../components/ViewToggle.astro";
 import "../../styles/portfolio.css";
+import { projectStories } from "../../data/project-stories";
 import { portfolioProjects } from "../../data/portfolio-projects";
 import { portfolioImg } from "../../lib/content";
 
@@ -52,13 +53,13 @@ const countFor = (category?: string) => category ? projects.filter((project) => 
         {projects.map((project) => (
           <article class:list={["portfolio-card", "interactive-card", featured.has(project.slug) && "featured"]} data-category={project.category} data-project={project.slug}>
             <a class="project-open" href={`/portfolio/${project.slug}`} aria-label={`Explore ${project.title}`}>
-              <div class="project-image">
+              <div class="project-image" data-motion-project={projectStories[project.slug]?.leadImage === project.cover ? project.slug : undefined} data-motion-kind="art">
                 <img src={portfolioImg(project.cover, 480)} srcset={`${portfolioImg(project.cover, 480)} 480w, ${portfolioImg(project.cover, 960)} 960w`} sizes="(max-width: 520px) 100vw, (max-width: 820px) 50vw, 33vw" alt={project.images[0]?.alt ?? project.title} loading="lazy" decoding="async" />
                 <span class="explore" aria-hidden="true">View project</span>
               </div>
             </a>
             <div class="project-info">
-              <h2><a class="project-title-link" href={`/portfolio/${project.slug}`}>{project.title}</a></h2>
+              <h2 data-motion-project={project.slug} data-motion-kind="title"><a class="project-title-link" href={`/portfolio/${project.slug}`}>{project.title}</a></h2>
               <p>{project.summary}</p>
               <div class="skills" aria-label="Project tags">{project.tags.map((tag) => <span class="skill-tag">{tag}</span>)}</div>
             </div>

@@ -29,6 +29,7 @@ const here = items.find((i) => i.id === current) ?? items[0];
 </div>
 <script>
   import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+  import { motion } from "../scripts/motion-settings";
   const topbar = document.querySelector<HTMLElement>(".topbar")!;
   const desktop = topbar.querySelector<HTMLElement>(".desktop-nav")!;
   const menu = topbar.querySelector<HTMLDetailsElement>(".pill")!;
@@ -99,12 +100,12 @@ const here = items.find((i) => i.id === current) ?? items[0];
       if (Math.abs(distance) > .5) positionAnimation = topbar.animate([
         { transform: from },
         { transform: "translateX(0)" },
-      ], { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" });
+      ], { duration: motion.move, easing: motion.moveEase });
     }
     previousLeft = undefined;
     syncInk();
     if (previousClip && desktop.offsetWidth && !reducedMotion.matches) {
-      const options = { duration: 360, easing: "cubic-bezier(.22, 1, .36, 1)" };
+      const options = { duration: motion.move, easing: motion.moveEase };
       inkAnimation = ink.animate([
         { clipPath: previousClip! },
         { clipPath: ink.style.clipPath },

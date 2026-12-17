@@ -44,8 +44,8 @@ export function initEnjoyingLayout(results: HTMLElement) {
     });
   };
   const schedule = () => { if (active && !frame) frame = requestAnimationFrame(measure); };
-  // FLIP snapshots and ghost copies are costly for this growing collection.
-  const motion = createCardMotion(results, container, cards, { measure, enabled: () => cards.length <= 80 });
+  // Limit FLIP work for very large collections; animate only nearby cards.
+  const motion = createCardMotion(results, container, cards, { measure, enabled: () => cards.length <= 400 });
   const { change } = motion;
   const applyView = () => {
     const activeView = mobile.matches ? 'list' : view;
