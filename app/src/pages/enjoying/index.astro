@@ -65,6 +65,7 @@ const tilePattern = ["lead", "compact", "visual", "text", "compact", "visual", "
               : <div class="cover cover-empty" aria-hidden="true" />}
             <div class="ent-copy">
               <EnjoyingHeading data={i.data} href={`/enjoying/${i.id}?from=all`} />
+              {i.data.spoiler && <p class="byline" style="margin:.4rem 0 0">Review may contain spoilers</p>}
               {contentExcerpt(i.body) && <p class="ent-excerpt">{contentExcerpt(i.body)}</p>}
               <SoundCloud url={i.data.link} title={i.data.title} />
             </div>

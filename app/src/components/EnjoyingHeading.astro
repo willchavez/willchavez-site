@@ -31,7 +31,7 @@ const stars = data.rating && (Number.isInteger(data.rating)
     </> : metadata}
   </div>}
   <div class="enjoying-side-meta">
-    {showDate && displayDate && <time class="recorded" datetime={displayDate.toISOString()} title={data.date ? undefined : "U.S. public release date"}>{!data.date && "Released "}{fmtDate(displayDate)}</time>}
+    {showDate && displayDate && <time class="recorded" datetime={displayDate.toISOString()} title={data.date ? undefined : "U.S. public release date"}>{data.rewatched ? "Rewatched " : !data.date ? "Released " : ""}{fmtDate(displayDate)}</time>}
     <span class="enjoying-tag" data-kind={data.kind}>{data.kind}</span>
   </div>
 </div>
